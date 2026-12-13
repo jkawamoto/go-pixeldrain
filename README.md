@@ -22,15 +22,16 @@ The header image was generated with Muse (Muse Image).
 - **Album Support**: Combine multiple files into a single Pixeldrain album URL with `--album`.
 - **End-to-End Encryption**: Encrypt files client-side using [age](https://github.com/FiloSottile/age) or SSH public keys before uploading.
 - **Unix Pipeline Friendly**: Pipe data directly from `stdin` or stream entire directories with `tar`.
-- **Optional Account Binding**: Works anonymously out of the box, or with your [Pixeldrain API key](https://pixeldrain.com/user/api_keys) to keep files organized in your account.
+- **Account Authentication**: Use your [Pixeldrain API key](https://pixeldrain.com/user/api_keys) to upload and manage files.
 
 ## Quick Start
 
 ### Upload Files & Media
 
-Upload any file to Pixeldrain and receive a download link:
+Set your API key, then upload a file to Pixeldrain and receive a download link:
 
 ```shell
+export PIXELDRAIN_API_KEY="your-api-key"
 pd upload artwork.png
 # => https://pixeldrain.com/u/xxxxxx
 ```
@@ -64,6 +65,13 @@ pd download --all https://pixeldrain.com/l/xxxxxx
 # Specify destination directory or filename
 pd download -o ./downloads https://pixeldrain.com/u/xxxxxx
 pd download --filename custom.png https://pixeldrain.com/u/xxxxxx
+
+# Resume a partial download or skip files with matching sizes
+# (existing files are not overwritten by default)
+pd download --continue https://pixeldrain.com/u/xxxxxx
+
+# Overwrite existing files (ignores --continue if both are specified)
+pd download --force https://pixeldrain.com/u/xxxxxx
 ```
 
 ## MCP Server (AI Integration)
@@ -95,7 +103,7 @@ Add `pixeldrain` to your MCP configuration (e.g. `claude_desktop_config.json`):
 ```
 
 > [!NOTE]
-> Setting `PIXELDRAIN_API_KEY` is optional. If configured, files uploaded by the AI agent will belong to your Pixeldrain account.
+> Uploads require `PIXELDRAIN_API_KEY` with the necessary permissions. Downloads of public files do not generally require an API key.
 
 ### Available MCP Tools:
 
@@ -150,7 +158,7 @@ pd download --identity ~/.ssh/id_ed25519 https://pixeldrain.com/u/xxxxxx
 
 ### Account Authentication
 
-To associate uploads with your Pixeldrain account, provide your API key via the `--api-key` flag or the `PIXELDRAIN_API_KEY` environment variable:
+Uploads require an API key. Provide it via the `--api-key` flag or the `PIXELDRAIN_API_KEY` environment variable:
 
 ```shell
 export PIXELDRAIN_API_KEY="your-api-key"
@@ -160,7 +168,7 @@ pd upload file.zip
 pd --api-key "your-api-key" upload file.zip
 ```
 
-API keys can be generated at [pixeldrain.com/user/api_keys](https://pixeldrain.com/user/api_keys).
+API keys can be generated at [pixeldrain.com/user/api_keys](https://pixeldrain.com/user/api_keys). Give the key the permissions needed for the requested operations; insufficient permissions result in HTTP 403 (`key_permission_denied`).
 
 ## Installation
 
