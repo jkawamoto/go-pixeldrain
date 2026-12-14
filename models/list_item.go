@@ -50,7 +50,7 @@ func (m *ListItem) validateID(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this list item based on context it is used
-func (m *ListItem) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *ListItem) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -11,6 +11,7 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/typeutils"
+	"github.com/go-openapi/validate"
 )
 
 // GetFileListResponse get file list response
@@ -25,7 +26,7 @@ type GetFileListResponse struct {
 	// files
 	Files []*FileInfo `json:"files"`
 
-	// id
+	// ID
 	// Example: L8bhwx
 	ID string `json:"id,omitempty"`
 
@@ -58,8 +59,8 @@ func (m *GetFileListResponse) validateFiles(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Files); i++ {
-		if typeutils.IsZero(m.Files[i]) { // not required
-			continue
+		if m.Files[i] == nil {
+			return validate.Required("files"+"."+strconv.Itoa(i), "body", m.Files[i])
 		}
 
 		if m.Files[i] != nil {
@@ -103,7 +104,7 @@ func (m *GetFileListResponse) contextValidateFiles(ctx context.Context, formats 
 		if m.Files[i] != nil {
 
 			if typeutils.IsZero(m.Files[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Files[i].ContextValidate(ctx, formats); err != nil {

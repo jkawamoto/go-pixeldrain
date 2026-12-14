@@ -55,22 +55,22 @@ type ClientOption func(*runtime.ClientOperation)
 // ClientService is the interface for Client methods.
 type ClientService interface {
 
-	// CreateFileList creates a list of files that can be viewed together on the file viewer page.
+	// CreateFileList creates a list of files that can be viewed together on the file viewer page dot.
 	CreateFileList(params *CreateFileListParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateFileListCreated, error)
 
-	// CreateFileListContext creates a list of files that can be viewed together on the file viewer page.
+	// CreateFileListContext creates a list of files that can be viewed together on the file viewer page dot.
 	CreateFileListContext(ctx context.Context, params *CreateFileListParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateFileListCreated, error)
 
-	// GetFileList returns information about a file list and the files in it.
+	// GetFileList returns information about a file list and the files in it dot.
 	GetFileList(params *GetFileListParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetFileListOK, error)
 
-	// GetFileListContext returns information about a file list and the files in it.
+	// GetFileListContext returns information about a file list and the files in it dot.
 	GetFileListContext(ctx context.Context, params *GetFileListParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetFileListOK, error)
 
 	SetTransport(transport runtime.ContextualTransport)
 }
 
-// CreateFileList creates a list of files that can be viewed together on the file viewer page.
+// CreateFileList creates a list of files that can be viewed together on the file viewer page dot.
 //
 // Creates a list of files that can be viewed together on the file viewer page..
 //
@@ -80,7 +80,7 @@ type ClientService interface {
 // If you need to pass a specific context, use [Client.CreateFileListContext] instead.
 func (a *Client) CreateFileList(params *CreateFileListParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateFileListCreated, error) {
 	var ctx context.Context
-	if params.inner.ctx != nil {
+	if params != nil && params.inner.ctx != nil {
 		ctx = params.inner.ctx
 	} else {
 		ctx = context.Background()
@@ -89,7 +89,7 @@ func (a *Client) CreateFileList(params *CreateFileListParams, authInfo runtime.C
 	return a.CreateFileListContext(ctx, params, authInfo, opts...)
 }
 
-// CreateFileListContext creates a list of files that can be viewed together on the file viewer page.
+// CreateFileListContext creates a list of files that can be viewed together on the file viewer page dot.
 //
 // Creates a list of files that can be viewed together on the file viewer page..
 //
@@ -136,7 +136,7 @@ func (a *Client) CreateFileListContext(ctx context.Context, params *CreateFileLi
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
-// GetFileList returns information about a file list and the files in it.
+// GetFileList returns information about a file list and the files in it dot.
 //
 // Returns information about a file list and the files in it..
 //
@@ -146,7 +146,7 @@ func (a *Client) CreateFileListContext(ctx context.Context, params *CreateFileLi
 // If you need to pass a specific context, use [Client.GetFileListContext] instead.
 func (a *Client) GetFileList(params *GetFileListParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetFileListOK, error) {
 	var ctx context.Context
-	if params.inner.ctx != nil {
+	if params != nil && params.inner.ctx != nil {
 		ctx = params.inner.ctx
 	} else {
 		ctx = context.Background()
@@ -155,7 +155,7 @@ func (a *Client) GetFileList(params *GetFileListParams, authInfo runtime.ClientA
 	return a.GetFileListContext(ctx, params, authInfo, opts...)
 }
 
-// GetFileListContext returns information about a file list and the files in it.
+// GetFileListContext returns information about a file list and the files in it dot.
 //
 // Returns information about a file list and the files in it..
 //

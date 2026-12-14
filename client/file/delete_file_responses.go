@@ -12,6 +12,7 @@ import (
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
+
 	"github.com/jkawamoto/go-pixeldrain/models"
 )
 
@@ -53,32 +54,32 @@ type DeleteFileOK struct {
 	Payload *DeleteFileOKBody
 }
 
-// IsSuccess returns true when this delete file o k response has a 2xx status code
+// IsSuccess returns true when this delete file OK response has a 2xx status code
 func (o *DeleteFileOK) IsSuccess() bool {
 	return true
 }
 
-// IsRedirect returns true when this delete file o k response has a 3xx status code
+// IsRedirect returns true when this delete file OK response has a 3xx status code
 func (o *DeleteFileOK) IsRedirect() bool {
 	return false
 }
 
-// IsClientError returns true when this delete file o k response has a 4xx status code
+// IsClientError returns true when this delete file OK response has a 4xx status code
 func (o *DeleteFileOK) IsClientError() bool {
 	return false
 }
 
-// IsServerError returns true when this delete file o k response has a 5xx status code
+// IsServerError returns true when this delete file OK response has a 5xx status code
 func (o *DeleteFileOK) IsServerError() bool {
 	return false
 }
 
-// IsCode returns true when this delete file o k response a status code equal to that given
+// IsCode returns true when this delete file OK response a status code equal to that given
 func (o *DeleteFileOK) IsCode(code int) bool {
 	return code == 200
 }
 
-// Code gets the status code for the delete file o k response
+// Code gets the status code for the delete file OK response
 func (o *DeleteFileOK) Code() int {
 	return 200
 }
@@ -181,7 +182,7 @@ func (o *DeleteFileDefault) readResponse(response runtime.ClientResponse, consum
 	return nil
 }
 
-// DeleteFileOKBody delete file o k body
+// DeleteFileOKBody delete file OK body
 //
 // swagger:model DeleteFileOKBody
 type DeleteFileOKBody struct {
@@ -199,13 +200,13 @@ type DeleteFileOKBody struct {
 	Value string `json:"value,omitempty"`
 }
 
-// Validate validates this delete file o k body
-func (o *DeleteFileOKBody) Validate(formats strfmt.Registry) error {
+// Validate validates this delete file OK body
+func (o *DeleteFileOKBody) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this delete file o k body based on context it is used
-func (o *DeleteFileOKBody) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+// ContextValidate validates this delete file OK body based on context it is used
+func (o *DeleteFileOKBody) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -4,19 +4,28 @@ package models
 
 import (
 	"context"
+	stderrors "errors"
+	"strconv"
 
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
+	"github.com/go-openapi/swag/typeutils"
 	"github.com/go-openapi/validate"
 )
 
-// StandardError standard error
+// StandardError Error response. The value is a stable machine-readable code; the message may change. A key missing a required permission returns HTTP 403 with value key_permission_denied. For multiple_errors, errors contains the individual errors and the HTTP status is 400, or 500 if any individual error is a server error.
 //
 // swagger:model StandardError
 type StandardError struct {
 
-	// id
+	// Individual errors when value is multiple_errors.
+	Errors []*StandardError `json:"errors"`
+
+	// Additional error-specific information, such as the offending field.
+	Extra any `json:"extra,omitempty"`
+
+	// ID
 	// Example: Oh42No
 	ID string `json:"id,omitempty"`
 
@@ -40,6 +49,10 @@ type StandardError struct {
 func (m *StandardError) Validate(formats strfmt.Registry) error {
 	var res []error
 
+	if err := m.validateErrors(formats); err != nil {
+		res = append(res, err)
+	}
+
 	if err := m.validateMessage(formats); err != nil {
 		res = append(res, err)
 	}
@@ -55,6 +68,36 @@ func (m *StandardError) Validate(formats strfmt.Registry) error {
 	if len(res) > 0 {
 		return errors.CompositeValidationError(res...)
 	}
+	return nil
+}
+
+func (m *StandardError) validateErrors(formats strfmt.Registry) error {
+	if typeutils.IsZero(m.Errors) { // not required
+		return nil
+	}
+
+	for i := 0; i < len(m.Errors); i++ {
+		if m.Errors[i] == nil {
+			return validate.Required("errors"+"."+strconv.Itoa(i), "body", m.Errors[i])
+		}
+
+		if m.Errors[i] != nil {
+			if err := m.Errors[i].Validate(formats); err != nil {
+				ve := new(errors.Validation)
+				if stderrors.As(err, &ve) {
+					return ve.ValidateName("errors" + "." + strconv.Itoa(i))
+				}
+				ce := new(errors.CompositeError)
+				if stderrors.As(err, &ce) {
+					return ce.ValidateName("errors" + "." + strconv.Itoa(i))
+				}
+
+				return err
+			}
+		}
+
+	}
+
 	return nil
 }
 
@@ -85,8 +128,46 @@ func (m *StandardError) validateValue(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validates this standard error based on context it is used
+// ContextValidate validate this standard error based on the context it is used
 func (m *StandardError) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+	var res []error
+
+	if err := m.contextValidateErrors(ctx, formats); err != nil {
+		res = append(res, err)
+	}
+
+	if len(res) > 0 {
+		return errors.CompositeValidationError(res...)
+	}
+	return nil
+}
+
+func (m *StandardError) contextValidateErrors(ctx context.Context, formats strfmt.Registry) error {
+
+	for i := 0; i < len(m.Errors); i++ {
+
+		if m.Errors[i] != nil {
+
+			if typeutils.IsZero(m.Errors[i]) { // not required
+				continue
+			}
+
+			if err := m.Errors[i].ContextValidate(ctx, formats); err != nil {
+				ve := new(errors.Validation)
+				if stderrors.As(err, &ve) {
+					return ve.ValidateName("errors" + "." + strconv.Itoa(i))
+				}
+				ce := new(errors.CompositeError)
+				if stderrors.As(err, &ce) {
+					return ce.ValidateName("errors" + "." + strconv.Itoa(i))
+				}
+
+				return err
+			}
+		}
+
+	}
+
 	return nil
 }
 

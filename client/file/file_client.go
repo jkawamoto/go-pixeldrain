@@ -110,22 +110,22 @@ func WithAcceptImagePng(r *runtime.ClientOperation) {
 // ClientService is the interface for Client methods.
 type ClientService interface {
 
-	// DeleteFile deletes a file.
+	// DeleteFile deletes a file dot.
 	DeleteFile(params *DeleteFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteFileOK, error)
 
-	// DeleteFileContext deletes a file.
+	// DeleteFileContext deletes a file dot.
 	DeleteFileContext(ctx context.Context, params *DeleteFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteFileOK, error)
 
-	// DownloadFile download a file.
+	// DownloadFile download a file dot.
 	DownloadFile(params *DownloadFileParams, authInfo runtime.ClientAuthInfoWriter, writer io.Writer, opts ...ClientOption) (*DownloadFileOK, *DownloadFilePartialContent, error)
 
-	// DownloadFileContext download a file.
+	// DownloadFileContext download a file dot.
 	DownloadFileContext(ctx context.Context, params *DownloadFileParams, authInfo runtime.ClientAuthInfoWriter, writer io.Writer, opts ...ClientOption) (*DownloadFileOK, *DownloadFilePartialContent, error)
 
-	// GetFileInfo retrieve information of a file.
+	// GetFileInfo retrieve information of a file dot.
 	GetFileInfo(params *GetFileInfoParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetFileInfoOK, error)
 
-	// GetFileInfoContext retrieve information of a file.
+	// GetFileInfoContext retrieve information of a file dot.
 	GetFileInfoContext(ctx context.Context, params *GetFileInfoParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetFileInfoOK, error)
 
 	// GetFileThumbnail get a thumbnail image representing the file.
@@ -134,22 +134,22 @@ type ClientService interface {
 	// GetFileThumbnailContext get a thumbnail image representing the file.
 	GetFileThumbnailContext(ctx context.Context, params *GetFileThumbnailParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetFileThumbnailOK, error)
 
-	// PutFile upload a file.
+	// PutFile upload a file dot.
 	PutFile(params *PutFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*PutFileCreated, error)
 
-	// PutFileContext upload a file.
+	// PutFileContext upload a file dot.
 	PutFileContext(ctx context.Context, params *PutFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*PutFileCreated, error)
 
-	// UploadFile upload a file.
+	// UploadFile upload a file dot.
 	UploadFile(params *UploadFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UploadFileCreated, error)
 
-	// UploadFileContext upload a file.
+	// UploadFileContext upload a file dot.
 	UploadFileContext(ctx context.Context, params *UploadFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UploadFileCreated, error)
 
 	SetTransport(transport runtime.ContextualTransport)
 }
 
-// DeleteFile deletes a file.
+// DeleteFile deletes a file dot.
 //
 // Deletes a file. Only works when the users owns the file..
 //
@@ -159,7 +159,7 @@ type ClientService interface {
 // If you need to pass a specific context, use [Client.DeleteFileContext] instead.
 func (a *Client) DeleteFile(params *DeleteFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteFileOK, error) {
 	var ctx context.Context
-	if params.inner.ctx != nil {
+	if params != nil && params.inner.ctx != nil {
 		ctx = params.inner.ctx
 	} else {
 		ctx = context.Background()
@@ -168,7 +168,7 @@ func (a *Client) DeleteFile(params *DeleteFileParams, authInfo runtime.ClientAut
 	return a.DeleteFileContext(ctx, params, authInfo, opts...)
 }
 
-// DeleteFileContext deletes a file.
+// DeleteFileContext deletes a file dot.
 //
 // Deletes a file. Only works when the users owns the file..
 //
@@ -215,7 +215,7 @@ func (a *Client) DeleteFileContext(ctx context.Context, params *DeleteFileParams
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
-// DownloadFile downloads a file.
+// DownloadFile downloads a file dot.
 //
 // Returns the full file associated with the ID. Supports byte range requests for resumable downloads.
 // Warning: If a file is using too much bandwidth it can be rate limited. The rate limit will be enabled if a file has three times more downloads than views. The owner of a file can always download it. When a file is rate limited the user will need to fill out a captcha in order to continue downloading the file. The captcha will only appear on the file viewer page (pixeldrain.com/u/{id}). Rate limiting has been added to prevent the spread of viruses and to stop hotlinking. Hotlinking is only allowed when files are uploaded using a Pro account.
@@ -228,7 +228,7 @@ func (a *Client) DeleteFileContext(ctx context.Context, params *DeleteFileParams
 // If you need to pass a specific context, use [Client.DownloadFileContext] instead.
 func (a *Client) DownloadFile(params *DownloadFileParams, authInfo runtime.ClientAuthInfoWriter, writer io.Writer, opts ...ClientOption) (*DownloadFileOK, *DownloadFilePartialContent, error) {
 	var ctx context.Context
-	if params.inner.ctx != nil {
+	if params != nil && params.inner.ctx != nil {
 		ctx = params.inner.ctx
 	} else {
 		ctx = context.Background()
@@ -237,7 +237,7 @@ func (a *Client) DownloadFile(params *DownloadFileParams, authInfo runtime.Clien
 	return a.DownloadFileContext(ctx, params, authInfo, writer, opts...)
 }
 
-// DownloadFileContext downloads a file.
+// DownloadFileContext downloads a file dot.
 //
 // Returns the full file associated with the ID. Supports byte range requests for resumable downloads.
 // Warning: If a file is using too much bandwidth it can be rate limited. The rate limit will be enabled if a file has three times more downloads than views. The owner of a file can always download it. When a file is rate limited the user will need to fill out a captcha in order to continue downloading the file. The captcha will only appear on the file viewer page (pixeldrain.com/u/{id}). Rate limiting has been added to prevent the spread of viruses and to stop hotlinking. Hotlinking is only allowed when files are uploaded using a Pro account.
@@ -288,7 +288,7 @@ func (a *Client) DownloadFileContext(ctx context.Context, params *DownloadFilePa
 	return nil, nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
-// GetFileInfo retrieves information of a file.
+// GetFileInfo retrieves information of a file dot.
 //
 // Returns information about one or more files. You can also put a comma separated list of file IDs in the URL and it will return an array of file info, instead of a single object.
 // .
@@ -299,7 +299,7 @@ func (a *Client) DownloadFileContext(ctx context.Context, params *DownloadFilePa
 // If you need to pass a specific context, use [Client.GetFileInfoContext] instead.
 func (a *Client) GetFileInfo(params *GetFileInfoParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetFileInfoOK, error) {
 	var ctx context.Context
-	if params.inner.ctx != nil {
+	if params != nil && params.inner.ctx != nil {
 		ctx = params.inner.ctx
 	} else {
 		ctx = context.Background()
@@ -308,7 +308,7 @@ func (a *Client) GetFileInfo(params *GetFileInfoParams, authInfo runtime.ClientA
 	return a.GetFileInfoContext(ctx, params, authInfo, opts...)
 }
 
-// GetFileInfoContext retrieves information of a file.
+// GetFileInfoContext retrieves information of a file dot.
 //
 // Returns information about one or more files. You can also put a comma separated list of file IDs in the URL and it will return an array of file info, instead of a single object.
 // .
@@ -367,7 +367,7 @@ func (a *Client) GetFileInfoContext(ctx context.Context, params *GetFileInfoPara
 // If you need to pass a specific context, use [Client.GetFileThumbnailContext] instead.
 func (a *Client) GetFileThumbnail(params *GetFileThumbnailParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetFileThumbnailOK, error) {
 	var ctx context.Context
-	if params.inner.ctx != nil {
+	if params != nil && params.inner.ctx != nil {
 		ctx = params.inner.ctx
 	} else {
 		ctx = context.Background()
@@ -424,7 +424,7 @@ func (a *Client) GetFileThumbnailContext(ctx context.Context, params *GetFileThu
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
-// PutFile uploads a file.
+// PutFile uploads a file dot.
 //
 // Upload a file using the PUT API. The file should be sent as the raw request body.
 // .
@@ -435,7 +435,7 @@ func (a *Client) GetFileThumbnailContext(ctx context.Context, params *GetFileThu
 // If you need to pass a specific context, use [Client.PutFileContext] instead.
 func (a *Client) PutFile(params *PutFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*PutFileCreated, error) {
 	var ctx context.Context
-	if params.inner.ctx != nil {
+	if params != nil && params.inner.ctx != nil {
 		ctx = params.inner.ctx
 	} else {
 		ctx = context.Background()
@@ -444,7 +444,7 @@ func (a *Client) PutFile(params *PutFileParams, authInfo runtime.ClientAuthInfoW
 	return a.PutFileContext(ctx, params, authInfo, opts...)
 }
 
-// PutFileContext uploads a file.
+// PutFileContext uploads a file dot.
 //
 // Upload a file using the PUT API. The file should be sent as the raw request body.
 // .
@@ -492,7 +492,7 @@ func (a *Client) PutFileContext(ctx context.Context, params *PutFileParams, auth
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
-// UploadFile uploads a file.
+// UploadFile uploads a file dot.
 //
 // Upload a file. I recommend that you use the PUT API instead of the POST API. It’s easier to use and the multipart encoding of the POST API can cause performance issues in certain environments.
 // .
@@ -503,7 +503,7 @@ func (a *Client) PutFileContext(ctx context.Context, params *PutFileParams, auth
 // If you need to pass a specific context, use [Client.UploadFileContext] instead.
 func (a *Client) UploadFile(params *UploadFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UploadFileCreated, error) {
 	var ctx context.Context
-	if params.inner.ctx != nil {
+	if params != nil && params.inner.ctx != nil {
 		ctx = params.inner.ctx
 	} else {
 		ctx = context.Background()
@@ -512,7 +512,7 @@ func (a *Client) UploadFile(params *UploadFileParams, authInfo runtime.ClientAut
 	return a.UploadFileContext(ctx, params, authInfo, opts...)
 }
 
-// UploadFileContext uploads a file.
+// UploadFileContext uploads a file dot.
 //
 // Upload a file. I recommend that you use the PUT API instead of the POST API. It’s easier to use and the multipart encoding of the POST API can cause performance issues in certain environments.
 // .
