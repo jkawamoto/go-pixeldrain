@@ -1,6 +1,6 @@
 // main.go
 //
-// Copyright (c) 2018-2025 Junpei Kawamoto
+// Copyright (c) 2018-2026 Junpei Kawamoto
 //
 // This software is released under the MIT License.
 //
@@ -54,7 +54,7 @@ func initApp() *cli.App {
 	app.EnableBashCompletion = true
 	app.Before = func(c *cli.Context) error {
 		if key := c.String(FlagAPIKey); key != "" {
-			c.Context = auth.ToContext(c.Context, client.BasicAuth("", key))
+			c.Context = auth.ToContext(c.Context, client.BearerToken(key))
 		}
 		return nil
 	}

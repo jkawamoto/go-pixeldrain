@@ -387,7 +387,7 @@ func TestCmdDownload(t *testing.T) {
 			}
 
 			c := cli.NewContext(cli.NewApp(), flagSet, nil)
-			c.Context = auth.ToContext(c.Context, client.BasicAuth("", apiKey))
+			c.Context = auth.ToContext(c.Context, client.BearerToken(apiKey))
 
 			m := mock.NewMockClientService(ctrl)
 			if tc.init != nil {
