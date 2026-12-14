@@ -16,6 +16,10 @@ description = "Run the PixelDrain CLI application"
 run = "go run ./cmd/pd"
 secrets = ["PIXELDRAIN_API_KEY"]
 
+[tasks.test]
+description = "Run Go tests"
+run = "go test ./..."
+
 [tasks.generate]
 description = "Generate clients and mocks"
 run = [
@@ -28,11 +32,11 @@ description = "Update dependencies, run tests and pre-commit hooks"
 run = [
     "go get -u ./...",
     "go mod tidy",
-    "go test ./...",
-    "uv tool run --with pre-commit-uv pre-commit autoupdate"
+    { task = "generate" },
+    { task = "test" },
+    "uv tool run --with pre-commit-uv pre-commit autoupdate",
+    { task = "pre-commit" }
 ]
-depends = "generate"
-depends_post = "pre-commit"
 
 [tasks.pre-commit]
 description = "Run file checks and linting on all files"
