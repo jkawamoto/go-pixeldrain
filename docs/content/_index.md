@@ -47,33 +47,29 @@ title="Instant File Sharing"
 subtitle="Upload files, screenshots, or generated images from the CLI and get a shareable Pixeldrain link instantly."
 icon="lightning-bolt"
 link="docs/quickstart"
-
-> }}
+>}}
 
 {{< hextra/feature-card
 title="AI & MCP Integration"
 subtitle="Built-in Model Context Protocol server (<code>pd mcp</code>) enabling Claude Desktop, Cursor, and agents to transfer files directly."
 icon="chip"
 link="docs/mcp"
-
-> }}
+>}}
 
 {{< hextra/feature-card
 title="Album & Pipeline Friendly"
 subtitle="Bundle multiple files into albums with <code>--album</code>, pipe from <code>stdin</code>, or stream directory archives with <code>tar</code>."
 icon="folder"
 link="docs/quickstart"
-
-> }}
+>}}
 
 {{< hextra/feature-card
 title="End-to-End Encryption"
 subtitle="Client-side file encryption with age or SSH public keys before uploading, ensuring maximum privacy."
 icon="shield-check"
 link="docs/encryption"
-
-> }}
-> {{< /hextra/feature-grid >}}
+>}}
+{{< /hextra/feature-grid >}}
 
 <div class="hx-mt-16"></div>
 
