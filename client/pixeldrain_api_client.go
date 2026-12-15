@@ -10,6 +10,7 @@ import (
 	"github.com/go-openapi/strfmt"
 
 	"github.com/jkawamoto/go-pixeldrain/client/file"
+	"github.com/jkawamoto/go-pixeldrain/client/filesystem"
 	"github.com/jkawamoto/go-pixeldrain/client/list"
 	"github.com/jkawamoto/go-pixeldrain/client/user"
 )
@@ -58,6 +59,7 @@ func New(transport runtime.ContextualTransport, formats strfmt.Registry) *Pixeld
 	cli := new(PixeldrainAPI)
 	cli.Transport = transport
 	cli.File = file.New(transport, formats)
+	cli.Filesystem = filesystem.New(transport, formats)
 	cli.List = list.New(transport, formats)
 	cli.User = user.New(transport, formats)
 
@@ -121,6 +123,8 @@ func (cfg *TransportConfig) WithConsumers(consumers map[string]runtime.Consumer)
 type PixeldrainAPI struct {
 	File file.ClientService
 
+	Filesystem filesystem.ClientService
+
 	List list.ClientService
 
 	User user.ClientService
@@ -132,6 +136,7 @@ type PixeldrainAPI struct {
 func (c *PixeldrainAPI) SetTransport(transport runtime.ContextualTransport) {
 	c.Transport = transport
 	c.File.SetTransport(transport)
+	c.Filesystem.SetTransport(transport)
 	c.List.SetTransport(transport)
 	c.User.SetTransport(transport)
 }

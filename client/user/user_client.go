@@ -52,8 +52,86 @@ type Client struct {
 // ClientOption may be used to customize the behavior of Client methods.
 type ClientOption func(*runtime.ClientOperation)
 
+// This client is generated with a few options you might find useful for your swagger spec.
+//
+// Feel free to add you own set of options.
+
+// WithContentType allows the client to force the Content-Type header
+// to negotiate a specific Consumer from the server.
+//
+// You may use this option to set arbitrary extensions to your MIME media type.
+func WithContentType(mime string) ClientOption {
+	return func(r *runtime.ClientOperation) {
+		r.ConsumesMediaTypes = []string{mime}
+	}
+}
+
+// WithContentTypeApplicationJSON sets the Content-Type header to "application/json".
+func WithContentTypeApplicationJSON(r *runtime.ClientOperation) {
+	r.ConsumesMediaTypes = []string{"application/json"}
+}
+
+// WithContentTypeApplicationXWwwFormUrlencoded sets the Content-Type header to "application/x-www-form-urlencoded".
+func WithContentTypeApplicationXWwwFormUrlencoded(r *runtime.ClientOperation) {
+	r.ConsumesMediaTypes = []string{"application/x-www-form-urlencoded"}
+}
+
 // ClientService is the interface for Client methods.
 type ClientService interface {
+
+	// CreateUserInvoice create an invoice to add credit dot.
+	CreateUserInvoice(params *CreateUserInvoiceParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateUserInvoiceOK, error)
+
+	// CreateUserInvoiceContext create an invoice to add credit dot.
+	CreateUserInvoiceContext(ctx context.Context, params *CreateUserInvoiceParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateUserInvoiceOK, error)
+
+	// CreateUserSession create an API key requires a website login session dot.
+	CreateUserSession(params *CreateUserSessionParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateUserSessionCreated, error)
+
+	// CreateUserSessionContext create an API key requires a website login session dot.
+	CreateUserSessionContext(ctx context.Context, params *CreateUserSessionParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateUserSessionCreated, error)
+
+	// DeleteUser schedule the account for deletion dot.
+	DeleteUser(params *DeleteUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteUserOK, error)
+
+	// DeleteUserContext schedule the account for deletion dot.
+	DeleteUserContext(ctx context.Context, params *DeleteUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteUserOK, error)
+
+	// DeleteUserEmail remove an email address from the account dot.
+	DeleteUserEmail(params *DeleteUserEmailParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteUserEmailOK, error)
+
+	// DeleteUserEmailContext remove an email address from the account dot.
+	DeleteUserEmailContext(ctx context.Context, params *DeleteUserEmailParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteUserEmailOK, error)
+
+	// DeleteUserSession invalidate the current session dot.
+	DeleteUserSession(params *DeleteUserSessionParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteUserSessionOK, error)
+
+	// DeleteUserSessionContext invalidate the current session dot.
+	DeleteUserSessionContext(ctx context.Context, params *DeleteUserSessionParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteUserSessionOK, error)
+
+	// GetUser get the authenticated account dot.
+	GetUser(params *GetUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserOK, error)
+
+	// GetUserContext get the authenticated account dot.
+	GetUserContext(ctx context.Context, params *GetUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserOK, error)
+
+	// GetUserActivity get the account activity log for a month dot.
+	GetUserActivity(params *GetUserActivityParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserActivityOK, error)
+
+	// GetUserActivityContext get the account activity log for a month dot.
+	GetUserActivityContext(ctx context.Context, params *GetUserActivityParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserActivityOK, error)
+
+	// GetUserTimeSeries get historical account usage statistics dot.
+	GetUserTimeSeries(params *GetUserTimeSeriesParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserTimeSeriesOK, error)
+
+	// GetUserTimeSeriesContext get historical account usage statistics dot.
+	GetUserTimeSeriesContext(ctx context.Context, params *GetUserTimeSeriesParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserTimeSeriesOK, error)
+
+	// GetUserTransactions get prepaid transactions for a month dot.
+	GetUserTransactions(params *GetUserTransactionsParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserTransactionsOK, error)
+
+	// GetUserTransactionsContext get prepaid transactions for a month dot.
+	GetUserTransactionsContext(ctx context.Context, params *GetUserTransactionsParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserTransactionsOK, error)
 
 	// ListFileLists returns file lists dot.
 	ListFileLists(params *ListFileListsParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListFileListsOK, error)
@@ -67,7 +145,625 @@ type ClientService interface {
 	// ListFilesContext returns a list of uploaded files dot.
 	ListFilesContext(ctx context.Context, params *ListFilesParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListFilesOK, error)
 
+	// ListUserInvoices list account invoices dot.
+	ListUserInvoices(params *ListUserInvoicesParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListUserInvoicesOK, error)
+
+	// ListUserInvoicesContext list account invoices dot.
+	ListUserInvoicesContext(ctx context.Context, params *ListUserInvoicesParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListUserInvoicesOK, error)
+
+	// ListUserSessions list active sessions requires a website login session dot.
+	ListUserSessions(params *ListUserSessionsParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListUserSessionsOK, error)
+
+	// ListUserSessionsContext list active sessions requires a website login session dot.
+	ListUserSessionsContext(ctx context.Context, params *ListUserSessionsParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListUserSessionsOK, error)
+
+	// Login log in and create a session or request an email login link dot.
+	Login(params *LoginParams, opts ...ClientOption) (*LoginCreated, *LoginAccepted, error)
+
+	// LoginContext log in and create a session or request an email login link dot.
+	LoginContext(ctx context.Context, params *LoginParams, opts ...ClientOption) (*LoginCreated, *LoginAccepted, error)
+
+	// ManageUserTotp generate verify or delete two factor authentication dot.
+	ManageUserTotp(params *ManageUserTotpParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ManageUserTotpOK, error)
+
+	// ManageUserTotpContext generate verify or delete two factor authentication dot.
+	ManageUserTotpContext(ctx context.Context, params *ManageUserTotpParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ManageUserTotpOK, error)
+
+	// PayUserInvoice redirect to an invoice checkout page dot.
+	PayUserInvoice(params *PayUserInvoiceParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) error
+
+	// PayUserInvoiceContext redirect to an invoice checkout page dot.
+	PayUserInvoiceContext(ctx context.Context, params *PayUserInvoiceParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) error
+
+	// SetUserSessionCookie save an API key as a browser cookie dot.
+	SetUserSessionCookie(params *SetUserSessionCookieParams, opts ...ClientOption) (*SetUserSessionCookieOK, error)
+
+	// SetUserSessionCookieContext save an API key as a browser cookie dot.
+	SetUserSessionCookieContext(ctx context.Context, params *SetUserSessionCookieParams, opts ...ClientOption) (*SetUserSessionCookieOK, error)
+
+	// UpdateFileCustomization configure the accounts file viewer appearance dot.
+	UpdateFileCustomization(params *UpdateFileCustomizationParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UpdateFileCustomizationOK, error)
+
+	// UpdateFileCustomizationContext configure the accounts file viewer appearance dot.
+	UpdateFileCustomizationContext(ctx context.Context, params *UpdateFileCustomizationParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UpdateFileCustomizationOK, error)
+
+	// UpdateUser update account settings dot.
+	UpdateUser(params *UpdateUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UpdateUserOK, *UpdateUserAccepted, error)
+
+	// UpdateUserContext update account settings dot.
+	UpdateUserContext(ctx context.Context, params *UpdateUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UpdateUserOK, *UpdateUserAccepted, error)
+
 	SetTransport(transport runtime.ContextualTransport)
+}
+
+// CreateUserInvoice creates an invoice to add credit dot.
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.CreateUserInvoiceContext] instead.
+func (a *Client) CreateUserInvoice(params *CreateUserInvoiceParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateUserInvoiceOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.CreateUserInvoiceContext(ctx, params, authInfo, opts...)
+}
+
+// CreateUserInvoiceContext creates an invoice to add credit dot.
+//
+// Do not use the deprecated [CreateUserInvoiceParams.Context] with this method: it would be ignored.
+func (a *Client) CreateUserInvoiceContext(ctx context.Context, params *CreateUserInvoiceParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateUserInvoiceOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewCreateUserInvoiceParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "createUserInvoice",
+		Method:             "POST",
+		PathPattern:        "/user/invoice",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/x-www-form-urlencoded"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &CreateUserInvoiceReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*CreateUserInvoiceOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*CreateUserInvoiceDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// CreateUserSession creates an API key requires a website login session dot.
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.CreateUserSessionContext] instead.
+func (a *Client) CreateUserSession(params *CreateUserSessionParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateUserSessionCreated, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.CreateUserSessionContext(ctx, params, authInfo, opts...)
+}
+
+// CreateUserSessionContext creates an API key requires a website login session dot.
+//
+// Do not use the deprecated [CreateUserSessionParams.Context] with this method: it would be ignored.
+func (a *Client) CreateUserSessionContext(ctx context.Context, params *CreateUserSessionParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*CreateUserSessionCreated, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewCreateUserSessionParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "createUserSession",
+		Method:             "POST",
+		PathPattern:        "/user/session",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/x-www-form-urlencoded"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &CreateUserSessionReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*CreateUserSessionCreated)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*CreateUserSessionDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// DeleteUser schedules the account for deletion dot.
+//
+// Requires a website login session. Logging in within seven days cancels deletion..
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.DeleteUserContext] instead.
+func (a *Client) DeleteUser(params *DeleteUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteUserOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.DeleteUserContext(ctx, params, authInfo, opts...)
+}
+
+// DeleteUserContext schedules the account for deletion dot.
+//
+// Requires a website login session. Logging in within seven days cancels deletion..
+//
+// Do not use the deprecated [DeleteUserParams.Context] with this method: it would be ignored.
+func (a *Client) DeleteUserContext(ctx context.Context, params *DeleteUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteUserOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewDeleteUserParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "deleteUser",
+		Method:             "DELETE",
+		PathPattern:        "/user",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &DeleteUserReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*DeleteUserOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*DeleteUserDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// DeleteUserEmail removes an email address from the account dot.
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.DeleteUserEmailContext] instead.
+func (a *Client) DeleteUserEmail(params *DeleteUserEmailParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteUserEmailOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.DeleteUserEmailContext(ctx, params, authInfo, opts...)
+}
+
+// DeleteUserEmailContext removes an email address from the account dot.
+//
+// Do not use the deprecated [DeleteUserEmailParams.Context] with this method: it would be ignored.
+func (a *Client) DeleteUserEmailContext(ctx context.Context, params *DeleteUserEmailParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteUserEmailOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewDeleteUserEmailParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "deleteUserEmail",
+		Method:             "DELETE",
+		PathPattern:        "/user/email",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/x-www-form-urlencoded"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &DeleteUserEmailReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*DeleteUserEmailOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*DeleteUserEmailDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// DeleteUserSession invalidates the current session dot.
+//
+// If the response value is not ok, the session is still usable..
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.DeleteUserSessionContext] instead.
+func (a *Client) DeleteUserSession(params *DeleteUserSessionParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteUserSessionOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.DeleteUserSessionContext(ctx, params, authInfo, opts...)
+}
+
+// DeleteUserSessionContext invalidates the current session dot.
+//
+// If the response value is not ok, the session is still usable..
+//
+// Do not use the deprecated [DeleteUserSessionParams.Context] with this method: it would be ignored.
+func (a *Client) DeleteUserSessionContext(ctx context.Context, params *DeleteUserSessionParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*DeleteUserSessionOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewDeleteUserSessionParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "deleteUserSession",
+		Method:             "DELETE",
+		PathPattern:        "/user/session",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &DeleteUserSessionReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*DeleteUserSessionOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*DeleteUserSessionDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// GetUser gets the authenticated account dot.
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.GetUserContext] instead.
+func (a *Client) GetUser(params *GetUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.GetUserContext(ctx, params, authInfo, opts...)
+}
+
+// GetUserContext gets the authenticated account dot.
+//
+// Do not use the deprecated [GetUserParams.Context] with this method: it would be ignored.
+func (a *Client) GetUserContext(ctx context.Context, params *GetUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewGetUserParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "getUser",
+		Method:             "GET",
+		PathPattern:        "/user",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &GetUserReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*GetUserOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*GetUserDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// GetUserActivity gets the account activity log for a month dot.
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.GetUserActivityContext] instead.
+func (a *Client) GetUserActivity(params *GetUserActivityParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserActivityOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.GetUserActivityContext(ctx, params, authInfo, opts...)
+}
+
+// GetUserActivityContext gets the account activity log for a month dot.
+//
+// Do not use the deprecated [GetUserActivityParams.Context] with this method: it would be ignored.
+func (a *Client) GetUserActivityContext(ctx context.Context, params *GetUserActivityParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserActivityOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewGetUserActivityParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "getUserActivity",
+		Method:             "GET",
+		PathPattern:        "/user/activity/{month}",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &GetUserActivityReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*GetUserActivityOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*GetUserActivityDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// GetUserTimeSeries gets historical account usage statistics dot.
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.GetUserTimeSeriesContext] instead.
+func (a *Client) GetUserTimeSeries(params *GetUserTimeSeriesParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserTimeSeriesOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.GetUserTimeSeriesContext(ctx, params, authInfo, opts...)
+}
+
+// GetUserTimeSeriesContext gets historical account usage statistics dot.
+//
+// Do not use the deprecated [GetUserTimeSeriesParams.Context] with this method: it would be ignored.
+func (a *Client) GetUserTimeSeriesContext(ctx context.Context, params *GetUserTimeSeriesParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserTimeSeriesOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewGetUserTimeSeriesParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "getUserTimeSeries",
+		Method:             "GET",
+		PathPattern:        "/user/time_series/{statistic}",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &GetUserTimeSeriesReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*GetUserTimeSeriesOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*GetUserTimeSeriesDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// GetUserTransactions gets prepaid transactions for a month dot.
+//
+// Monetary amounts are in micro euros..
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.GetUserTransactionsContext] instead.
+func (a *Client) GetUserTransactions(params *GetUserTransactionsParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserTransactionsOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.GetUserTransactionsContext(ctx, params, authInfo, opts...)
+}
+
+// GetUserTransactionsContext gets prepaid transactions for a month dot.
+//
+// Monetary amounts are in micro euros..
+//
+// Do not use the deprecated [GetUserTransactionsParams.Context] with this method: it would be ignored.
+func (a *Client) GetUserTransactionsContext(ctx context.Context, params *GetUserTransactionsParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*GetUserTransactionsOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewGetUserTransactionsParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "getUserTransactions",
+		Method:             "GET",
+		PathPattern:        "/user/transactions/{month}",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &GetUserTransactionsReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*GetUserTransactionsOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*GetUserTransactionsDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
 // ListFileLists returns file lists dot.
@@ -200,6 +896,500 @@ func (a *Client) ListFilesContext(ctx context.Context, params *ListFilesParams, 
 	unexpectedSuccess := result.(*ListFilesDefault)
 
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// ListUserInvoices lists account invoices dot.
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.ListUserInvoicesContext] instead.
+func (a *Client) ListUserInvoices(params *ListUserInvoicesParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListUserInvoicesOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.ListUserInvoicesContext(ctx, params, authInfo, opts...)
+}
+
+// ListUserInvoicesContext lists account invoices dot.
+//
+// Do not use the deprecated [ListUserInvoicesParams.Context] with this method: it would be ignored.
+func (a *Client) ListUserInvoicesContext(ctx context.Context, params *ListUserInvoicesParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListUserInvoicesOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewListUserInvoicesParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "listUserInvoices",
+		Method:             "GET",
+		PathPattern:        "/user/invoice",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &ListUserInvoicesReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*ListUserInvoicesOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*ListUserInvoicesDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// ListUserSessions lists active sessions requires a website login session dot.
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.ListUserSessionsContext] instead.
+func (a *Client) ListUserSessions(params *ListUserSessionsParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListUserSessionsOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.ListUserSessionsContext(ctx, params, authInfo, opts...)
+}
+
+// ListUserSessionsContext lists active sessions requires a website login session dot.
+//
+// Do not use the deprecated [ListUserSessionsParams.Context] with this method: it would be ignored.
+func (a *Client) ListUserSessionsContext(ctx context.Context, params *ListUserSessionsParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListUserSessionsOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewListUserSessionsParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "listUserSessions",
+		Method:             "GET",
+		PathPattern:        "/user/session",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &ListUserSessionsReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*ListUserSessionsOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*ListUserSessionsDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// Login logs in and create a session or request an email login link dot.
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.LoginContext] instead.
+func (a *Client) Login(params *LoginParams, opts ...ClientOption) (*LoginCreated, *LoginAccepted, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.LoginContext(ctx, params, opts...)
+}
+
+// LoginContext logs in and create a session or request an email login link dot.
+//
+// Do not use the deprecated [LoginParams.Context] with this method: it would be ignored.
+func (a *Client) LoginContext(ctx context.Context, params *LoginParams, opts ...ClientOption) (*LoginCreated, *LoginAccepted, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewLoginParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "login",
+		Method:             "POST",
+		PathPattern:        "/user/login",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/x-www-form-urlencoded"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &LoginReader{formats: a.formats},
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	// several success responses have to be checked
+	switch value := result.(type) {
+	case *LoginCreated:
+		return value, nil, nil
+	case *LoginAccepted:
+		return nil, value, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*LoginDefault)
+	return nil, nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// ManageUserTotp generates verify or delete two factor authentication dot.
+//
+// Requires a website login session..
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.ManageUserTotpContext] instead.
+func (a *Client) ManageUserTotp(params *ManageUserTotpParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ManageUserTotpOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.ManageUserTotpContext(ctx, params, authInfo, opts...)
+}
+
+// ManageUserTotpContext generates verify or delete two factor authentication dot.
+//
+// Requires a website login session..
+//
+// Do not use the deprecated [ManageUserTotpParams.Context] with this method: it would be ignored.
+func (a *Client) ManageUserTotpContext(ctx context.Context, params *ManageUserTotpParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ManageUserTotpOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewManageUserTotpParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "manageUserTotp",
+		Method:             "POST",
+		PathPattern:        "/user/totp",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/x-www-form-urlencoded"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &ManageUserTotpReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*ManageUserTotpOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*ManageUserTotpDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// PayUserInvoice redirects to an invoice checkout page dot.
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.PayUserInvoiceContext] instead.
+func (a *Client) PayUserInvoice(params *PayUserInvoiceParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) error {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.PayUserInvoiceContext(ctx, params, authInfo, opts...)
+}
+
+// PayUserInvoiceContext redirects to an invoice checkout page dot.
+//
+// Do not use the deprecated [PayUserInvoiceParams.Context] with this method: it would be ignored.
+func (a *Client) PayUserInvoiceContext(ctx context.Context, params *PayUserInvoiceParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) error {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewPayUserInvoiceParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "payUserInvoice",
+		Method:             "GET",
+		PathPattern:        "/user/pay_invoice/{id}",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &PayUserInvoiceReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	_, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return err
+	}
+	// no success response is defined: return nil
+
+	return nil
+}
+
+// SetUserSessionCookie saves an API key as a browser cookie dot.
+//
+// The request must come from the IP address that created the key..
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.SetUserSessionCookieContext] instead.
+func (a *Client) SetUserSessionCookie(params *SetUserSessionCookieParams, opts ...ClientOption) (*SetUserSessionCookieOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.SetUserSessionCookieContext(ctx, params, opts...)
+}
+
+// SetUserSessionCookieContext saves an API key as a browser cookie dot.
+//
+// The request must come from the IP address that created the key..
+//
+// Do not use the deprecated [SetUserSessionCookieParams.Context] with this method: it would be ignored.
+func (a *Client) SetUserSessionCookieContext(ctx context.Context, params *SetUserSessionCookieParams, opts ...ClientOption) (*SetUserSessionCookieOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewSetUserSessionCookieParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "setUserSessionCookie",
+		Method:             "GET",
+		PathPattern:        "/user/session/set_cookie",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/json"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &SetUserSessionCookieReader{formats: a.formats},
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*SetUserSessionCookieOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*SetUserSessionCookieDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// UpdateFileCustomization configures the accounts file viewer appearance dot.
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.UpdateFileCustomizationContext] instead.
+func (a *Client) UpdateFileCustomization(params *UpdateFileCustomizationParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UpdateFileCustomizationOK, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.UpdateFileCustomizationContext(ctx, params, authInfo, opts...)
+}
+
+// UpdateFileCustomizationContext configures the accounts file viewer appearance dot.
+//
+// Do not use the deprecated [UpdateFileCustomizationParams.Context] with this method: it would be ignored.
+func (a *Client) UpdateFileCustomizationContext(ctx context.Context, params *UpdateFileCustomizationParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UpdateFileCustomizationOK, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewUpdateFileCustomizationParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "updateFileCustomization",
+		Method:             "PUT",
+		PathPattern:        "/user/file_customization",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/x-www-form-urlencoded"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &UpdateFileCustomizationReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, err
+	}
+
+	// only one success response has to be checked
+	success, ok := result.(*UpdateFileCustomizationOK)
+	if ok {
+		return success, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*UpdateFileCustomizationDefault)
+
+	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
+}
+
+// UpdateUser updates account settings dot.
+//
+// This method does not support injected context.
+// However, timeout and opentracing contexts are honored whenever enabled.
+//
+// If you need to pass a specific context, use [Client.UpdateUserContext] instead.
+func (a *Client) UpdateUser(params *UpdateUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UpdateUserOK, *UpdateUserAccepted, error) {
+	var ctx context.Context
+	if params != nil && params.inner.ctx != nil {
+		ctx = params.inner.ctx
+	} else {
+		ctx = context.Background()
+	}
+
+	return a.UpdateUserContext(ctx, params, authInfo, opts...)
+}
+
+// UpdateUserContext updates account settings dot.
+//
+// Do not use the deprecated [UpdateUserParams.Context] with this method: it would be ignored.
+func (a *Client) UpdateUserContext(ctx context.Context, params *UpdateUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*UpdateUserOK, *UpdateUserAccepted, error) {
+	// NOTE: parameters are not validated before sending
+	if params == nil {
+		params = NewUpdateUserParams()
+	}
+
+	op := &runtime.ClientOperation{
+		ID:                 "updateUser",
+		Method:             "PUT",
+		PathPattern:        "/user",
+		ProducesMediaTypes: []string{"application/json"},
+		ConsumesMediaTypes: []string{"application/x-www-form-urlencoded"},
+		Schemes:            []string{"https"},
+		Params:             params,
+		Reader:             &UpdateUserReader{formats: a.formats},
+		AuthInfo:           authInfo,
+		Client:             params.HTTPClient,
+	}
+
+	for _, opt := range opts {
+		opt(op)
+	}
+
+	result, err := a.transport.SubmitContext(ctx, op)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	// several success responses have to be checked
+	switch value := result.(type) {
+	case *UpdateUserOK:
+		return value, nil, nil
+	case *UpdateUserAccepted:
+		return nil, value, nil
+	}
+
+	// unexpected success response.
+	//
+	// a default response is provided: fill this and return an error
+	unexpectedSuccess := result.(*UpdateUserDefault)
+	return nil, nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
 // SetTransport changes the transport on the client
