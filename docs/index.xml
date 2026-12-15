@@ -18,7 +18,7 @@ data-copied-label="Copied!"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;h3 data-hextra-search-id="go-install"&gt;Go Install&lt;span class="hx:absolute hx:-mt-20" id="go-install"&gt;&lt;/span&gt;
-&lt;a href="#go-install" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;If you have Go installed (Go 1.24 or later recommended):&lt;/p&gt;
+&lt;a href="#go-install" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;If you have Go installed (Go 1.26 or later required):&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;go install github.com/jkawamoto/go-pixeldrain/cmd/pd@latest&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
@@ -35,9 +35,9 @@ data-copied-label="Copied!"
 &lt;h3 data-hextra-search-id="binary-releases"&gt;Binary Releases&lt;span class="hx:absolute hx:-mt-20" id="binary-releases"&gt;&lt;/span&gt;
 &lt;a href="#binary-releases" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Download pre-compiled binaries for macOS, Linux, or Windows from the &lt;a href="https://github.com/jkawamoto/go-pixeldrain/releases" target="_blank" rel="noopener"&gt;GitHub Releases&lt;/a&gt; page.&lt;/p&gt;
 &lt;hr&gt;
-&lt;h2 data-hextra-search-id="authentication-optional"&gt;Authentication (Optional)&lt;span class="hx:absolute hx:-mt-20" id="authentication-optional"&gt;&lt;/span&gt;
-&lt;a href="#authentication-optional" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;&lt;code&gt;pd&lt;/code&gt; works anonymously out-of-the-box. However, if you have a Pixeldrain account, configuring your API key allows you to manage files under your user account and keep track of your uploads.&lt;/p&gt;
-&lt;p&gt;Get your API key at &lt;a href="https://pixeldrain.com/user/api_keys" target="_blank" rel="noopener"&gt;pixeldrain.com/user/api_keys&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 data-hextra-search-id="authentication"&gt;Authentication&lt;span class="hx:absolute hx:-mt-20" id="authentication"&gt;&lt;/span&gt;
+&lt;a href="#authentication" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Uploads require a Pixeldrain API key. Downloads of public files do not generally require one.&lt;/p&gt;
+&lt;p&gt;Get your API key at &lt;a href="https://pixeldrain.com/user/api_keys" target="_blank" rel="noopener"&gt;pixeldrain.com/user/api_keys&lt;/a&gt; and grant it the permissions needed for your operations. Insufficient permissions result in HTTP 403 (&lt;code&gt;key_permission_denied&lt;/code&gt;).&lt;/p&gt;
 &lt;p&gt;You can supply the API key in either of two ways:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;
@@ -165,6 +165,21 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
+&lt;p&gt;Existing destination files are not overwritten by default. Use &lt;code&gt;--continue&lt;/code&gt; (&lt;code&gt;-C&lt;/code&gt;) to resume a partial download or skip files that already exist with matching sizes, or &lt;code&gt;--force&lt;/code&gt; to overwrite existing files (ignoring &lt;code&gt;--continue&lt;/code&gt; if both are specified):&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pd download --continue https://pixeldrain.com/u/xxxxxx
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pd download --force https://pixeldrain.com/u/xxxxxx&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="Copy code"
+aria-label="Copy code"
+data-copied-label="Copied!"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
 &lt;hr&gt;
 &lt;h2 data-hextra-search-id="advanced-unix-pipelines"&gt;Advanced Unix Pipelines&lt;span class="hx:absolute hx:-mt-20" id="advanced-unix-pipelines"&gt;&lt;/span&gt;
 &lt;a href="#advanced-unix-pipelines" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;h3 data-hextra-search-id="uploading-from-stdin"&gt;Uploading from STDIN&lt;span class="hx:absolute hx:-mt-20" id="uploading-from-stdin"&gt;&lt;/span&gt;
@@ -201,9 +216,10 @@ data-copied-label="Copied!"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;And download/extract in a single pipeline:&lt;/p&gt;
+&lt;p&gt;Then download and extract the archive (&lt;code&gt;pd download&lt;/code&gt; saves files to disk rather than writing to &lt;code&gt;stdout&lt;/code&gt;):&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
-&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pd download &amp;lt;file-id&amp;gt; &lt;span class="p"&gt;|&lt;/span&gt; tar zxf - -C ~/Downloads&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-shell" data-lang="shell"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;pd download -o ~/Downloads https://pixeldrain.com/u/xxxxxx
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;tar zxf ~/Downloads/my-app.tar.gz -C ~/Downloads&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
 class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
 title="Copy code"
@@ -264,7 +280,7 @@ data-alert="note" class="hextra-alert"
 &gt;
 &lt;p class="hextra-alert-title"&gt;&lt;svg height=16px class="hextra-alert-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"&gt;&lt;path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/&gt;&lt;/svg&gt;&lt;span class="hextra-alert-title-text"&gt;Note&lt;/span&gt;
 &lt;/p&gt;
-&lt;div class="hextra-alert-content"&gt;&lt;p&gt;&lt;code&gt;PIXELDRAIN_API_KEY&lt;/code&gt; is optional. If provided, uploads will be associated with your Pixeldrain account.&lt;/p&gt;&lt;/div&gt;
+&lt;div class="hextra-alert-content"&gt;&lt;p&gt;Uploads require &lt;code&gt;PIXELDRAIN_API_KEY&lt;/code&gt; with the necessary permissions. Downloads of public files do not generally require an API key. Insufficient key permissions result in HTTP 403 (&lt;code&gt;key_permission_denied&lt;/code&gt;).&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;h3 data-hextra-search-id="cursor--other-mcp-clients"&gt;Cursor / Other MCP Clients&lt;span class="hx:absolute hx:-mt-20" id="cursor--other-mcp-clients"&gt;&lt;/span&gt;
 &lt;a href="#cursor--other-mcp-clients" class="subheading-anchor" aria-label="Permalink for this section"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Configure the command as &lt;code&gt;pd&lt;/code&gt; and arguments as &lt;code&gt;[&amp;quot;mcp&amp;quot;]&lt;/code&gt;.&lt;/p&gt;
@@ -281,7 +297,7 @@ data-alert="note" class="hextra-alert"
 &lt;tbody&gt;
 &lt;tr&gt;
 &lt;td style="text-align: left"&gt;&lt;strong&gt;&lt;code&gt;upload_files&lt;/code&gt;&lt;/strong&gt;&lt;/td&gt;
-&lt;td style="text-align: left"&gt;Uploads one or more base64-encoded files (images, audio, zip archives) and returns a file or album URL.&lt;/td&gt;
+&lt;td style="text-align: left"&gt;Uploads one or more files (images, audio, archives) from a local file path, Base64 data, or a Base64 data URI and returns a file or album URL.&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
 &lt;td style="text-align: left"&gt;&lt;strong&gt;&lt;code&gt;upload_text&lt;/code&gt;&lt;/strong&gt;&lt;/td&gt;
