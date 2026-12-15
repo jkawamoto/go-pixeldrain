@@ -28,6 +28,11 @@ run = [
     "go mod tidy",
 ]
 
+[tasks.pre-commit]
+description = "Run file checks and linting on all files"
+alias = "p"
+run = "uv tool run --with pre-commit-uv pre-commit run -a"
+
 [tasks.update]
 description = "Update dependencies, run tests and pre-commit hooks"
 run = [
@@ -35,14 +40,16 @@ run = [
     "go mod tidy",
     { task = "generate" },
     { task = "test" },
+    { task = "update-pre-commit" },
+]
+
+[tasks.update-pre-commit]
+description = "Update pre-commit hooks and run checks"
+run = [
     "uv tool run --with pre-commit-uv pre-commit autoupdate",
     { task = "pre-commit" },
 ]
-
-[tasks.pre-commit]
-description = "Run file checks and linting on all files"
-alias = "p"
-run = "uv tool run --with pre-commit-uv pre-commit run -a"
+hide = true
 
 [tasks.snapshot]
 description = "Build snapshot release with goreleaser"
