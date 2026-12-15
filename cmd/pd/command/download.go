@@ -145,6 +145,12 @@ func CmdDownload(c *cli.Context) error {
 			return cli.Exit(err, status.InvalidArgument)
 		}
 		identities = res
+	} else if value := os.Getenv("PD_IDENTITY"); value != "" {
+		var err error
+		identities, err = parseIdentity(c, []byte(value))
+		if err != nil {
+			return cli.Exit("invalid PD_IDENTITY", status.InvalidArgument)
+		}
 	}
 
 	dir := c.String(FlagDirectory)
@@ -237,6 +243,10 @@ func parseIdentityFile(c *cli.Context, name string) (_ []age.Identity, err error
 	if len(data) > 1<<24 {
 		return nil, errors.New("identities file is too long")
 	}
+	return parseIdentity(c, data)
+}
+
+func parseIdentity(c *cli.Context, data []byte) ([]age.Identity, error) {
 	if !bytes.HasPrefix(data, []byte("-----BEGIN ")) {
 		return age.ParseIdentities(bytes.NewReader(data))
 	}

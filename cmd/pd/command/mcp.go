@@ -91,14 +91,21 @@ func CmdMCP(c *cli.Context) error {
 
 func newMCPServer(c *cli.Context) (*mcp.Server, error) {
 	var identities []age.Identity
-	if name := c.String("identity-file"); name != "" {
+	if name, value := c.String("identity-file"), os.Getenv("PD_IDENTITY"); name != "" || value != "" {
 		// MCP stdio is not an interactive terminal for passphrase prompts.
 		app := *c.App
 		app.Reader, app.Writer = strings.NewReader(""), io.Discard
 		identityContext := *c
 		identityContext.App = &app
 		var err error
-		identities, err = parseIdentityFile(&identityContext, name)
+		if name != "" {
+			identities, err = parseIdentityFile(&identityContext, name)
+		} else {
+			identities, err = parseIdentity(&identityContext, []byte(value))
+			if err != nil {
+				return nil, errors.New("invalid PD_IDENTITY")
+			}
+		}
 		if err != nil {
 			return nil, err
 		}

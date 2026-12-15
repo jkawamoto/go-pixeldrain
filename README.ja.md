@@ -157,6 +157,8 @@ pd upload --recipient-file recipients.txt secret.pdf
 
 ダウンロード時に復号するには、`--identity` で秘密鍵を指定します。
 
+代わりに環境変数 `PD_IDENTITY` に age 秘密鍵または SSH 秘密鍵の内容を指定できます。`--identity` が優先されます。環境変数は他のプロセスから見える場合があります。
+
 ```shell
 pd download --identity ~/.ssh/id_ed25519 https://pixeldrain.com/u/xxxxxx
 ```

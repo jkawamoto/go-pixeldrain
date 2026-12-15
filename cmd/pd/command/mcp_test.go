@@ -138,8 +138,9 @@ func TestMCPConfiguredIdentity(t *testing.T) {
 	if err := os.WriteFile(keyPath, []byte(identity.String()), 0600); err != nil {
 		t.Fatal(err)
 	}
+	t.Setenv("PD_IDENTITY", identity.String())
 	flags := flag.NewFlagSet("mcp", flag.ContinueOnError)
-	flags.String("identity-file", keyPath, "")
+	flags.String("identity-file", "", "")
 	c := cli.NewContext(cli.NewApp(), flags, nil)
 	server, err := newMCPServer(c)
 	if err != nil {
@@ -197,6 +198,19 @@ func TestMCPConfiguredIdentity(t *testing.T) {
 	}
 	if _, err := newMCPServer(c); err == nil {
 		t.Fatal("missing identity accepted")
+	}
+	if err := flags.Set("identity-file", keyPath); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PD_IDENTITY", "invalid secret")
+	if _, err := newMCPServer(c); err != nil {
+		t.Fatalf("file should override environment: %v", err)
+	}
+	if err := flags.Set("identity-file", ""); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := newMCPServer(c); err == nil || err.Error() != "invalid PD_IDENTITY" {
+		t.Fatalf("invalid environment identity: %v", err)
 	}
 }
 

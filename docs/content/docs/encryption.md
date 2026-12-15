@@ -49,3 +49,7 @@ pd download --identity ~/.ssh/id_ed25519 https://pixeldrain.com/u/xxxxxx
 
 SSH Ed25519 and RSA private keys are supported. If the key is protected by a
 passphrase, `pd` prompts for it in a terminal.
+
+Alternatively, set `PD_IDENTITY` to the contents of an age identity or SSH
+private key. `--identity` takes precedence. Environment variables may be visible
+to other processes.

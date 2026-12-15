@@ -73,7 +73,7 @@ var Commands = []*cli.Command{
 		Usage: "Download files",
 		Description: "Download files associated with the given URLs. " +
 			"If the URL refers an album, you will be asked which file you want to download.\n\n" +
-			"If a downloading file has extension \".age\" and an identity is specified with --identity flag, " +
+			"If a downloading file has extension \".age\" and an identity is specified with --identity or PD_IDENTITY, " +
 			"the file will be decrypted.\n\n" +
 			"An identity file contains one or more secret keys (\"AGE-SECRET-KEY-1...\"), one per line, " +
 			"or an SSH key. " +
@@ -108,7 +108,7 @@ var Commands = []*cli.Command{
 				Name:     FlagIdentity,
 				Aliases:  []string{"i"},
 				Category: "End-to-end encryption",
-				Usage:    "Use the identity file at `PATH`.",
+				Usage:    "Use the identity file at `PATH` (overrides PD_IDENTITY).",
 			},
 		},
 	}, {
@@ -118,7 +118,7 @@ var Commands = []*cli.Command{
 		Flags: []cli.Flag{
 			&cli.StringFlag{Name: "age-recipients-dir", Usage: "Directory containing age public key .pub files"},
 			&cli.StringFlag{Name: "ssh-recipients-dir", Usage: "Directory containing SSH public key .pub files"},
-			&cli.StringFlag{Name: "identity-file", Usage: "Use the age or unencrypted SSH identity file at `PATH` for downloads"},
+			&cli.StringFlag{Name: "identity-file", Usage: "Use the age or unencrypted SSH identity file at `PATH` for downloads (overrides PD_IDENTITY)"},
 		},
 	},
 }
