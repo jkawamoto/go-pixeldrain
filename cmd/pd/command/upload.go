@@ -142,7 +142,7 @@ func CmdUpload(c *cli.Context) error {
 	}
 	res, err := pixeldrain.Default.List.CreateFileListContext(
 		c.Context,
-		list.NewCreateFileListParams().WithList(&models.CreateFileListRequest{
+		list.NewCreateFileListParamsWithTimeout(0).WithList(&models.CreateFileListRequest{
 			Files: files,
 			Title: new(album),
 		}),

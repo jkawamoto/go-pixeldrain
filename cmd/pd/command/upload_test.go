@@ -225,8 +225,9 @@ func TestUpload(t *testing.T) {
 						}, nil
 					}).Times(2)
 				m.EXPECT().
-					CreateFileList(gomock.Any(), gomock.Any()).
+					CreateFileListContext(gomock.Any(), gomock.Any(), gomock.Any()).
 					DoAndReturn(func(
+						_ context.Context,
 						params *list.CreateFileListParams,
 						authInfo runtime.ClientAuthInfoWriter,
 						opts ...list.ClientOption,
@@ -295,8 +296,9 @@ func TestUpload(t *testing.T) {
 						}, nil
 					}).Times(2)
 				m.EXPECT().
-					CreateFileList(gomock.Any(), gomock.Any()).
+					CreateFileListContext(gomock.Any(), gomock.Any(), gomock.Any()).
 					DoAndReturn(func(
+						_ context.Context,
 						params *list.CreateFileListParams,
 						authInfo runtime.ClientAuthInfoWriter,
 						opts ...list.ClientOption,

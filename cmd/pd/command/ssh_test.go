@@ -36,7 +36,7 @@ func TestSSHKeyFiles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	ageIdentity, err := age.GenerateHybridIdentity()
+	ageIdentity, err := age.GenerateX25519Identity()
 	if err != nil {
 		t.Fatal(err)
 	}

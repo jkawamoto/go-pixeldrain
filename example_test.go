@@ -59,7 +59,7 @@ func Example_download() {
 	//  Get the file information.
 	info, err := pixeldrain.Default.File.GetFileInfoContext(
 		ctx,
-		file.NewGetFileInfoParams().WithID(id),
+		file.NewGetFileInfoParamsWithTimeout(0).WithID(id),
 		client.BasicAuth("", apiKey),
 	)
 	if err != nil {
@@ -80,7 +80,7 @@ func Example_download() {
 	// If a directory path is given, the downloaded file will be stored in the directory.
 	_, _, err = pixeldrain.Default.File.DownloadFileContext(
 		ctx,
-		file.NewDownloadFileParams().WithID(id),
+		file.NewDownloadFileParamsWithTimeout(0).WithID(id),
 		client.BasicAuth("", apiKey),
 		f,
 	)

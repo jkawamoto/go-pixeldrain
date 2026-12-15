@@ -45,7 +45,7 @@ func getID(url string) string {
 func downloadURL(ctx *cli.Context, url string) (*models.FileInfo, error) {
 	res, err := pixeldrain.Default.File.GetFileInfoContext(
 		ctx.Context,
-		file.NewGetFileInfoParams().WithID(getID(url)),
+		file.NewGetFileInfoParamsWithTimeout(0).WithID(getID(url)),
 		auth.Extract(ctx.Context),
 	)
 	if err != nil {
@@ -113,7 +113,7 @@ func download(ctx *cli.Context, info *models.FileInfo, dir, filename string, ide
 	defer bar.Finish()
 
 	// Prepare download parameters
-	params := file.NewDownloadFileParams().WithID(conv.Value(info.ID))
+	params := file.NewDownloadFileParamsWithTimeout(0).WithID(conv.Value(info.ID))
 
 	// Set Range header if resuming
 	if resumeFrom > 0 {
@@ -170,7 +170,7 @@ func CmdDownload(c *cli.Context) error {
 
 		res, err := pixeldrain.Default.List.GetFileListContext(
 			c.Context,
-			list.NewGetFileListParams().WithID(getID(url)),
+			list.NewGetFileListParamsWithTimeout(0).WithID(getID(url)),
 			auth.Extract(c.Context),
 		)
 		if err != nil {

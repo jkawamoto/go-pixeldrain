@@ -174,7 +174,7 @@ func newMCPServer(c *cli.Context) (*mcp.Server, error) {
 		}
 		res, err := pixeldrain.Default.List.CreateFileListContext(
 			ctx,
-			list.NewCreateFileListParams().WithList(&models.CreateFileListRequest{Files: items}),
+			list.NewCreateFileListParamsWithTimeout(0).WithList(&models.CreateFileListRequest{Files: items}),
 			auth.Extract(c.Context),
 		)
 		if err != nil {
@@ -232,7 +232,7 @@ func downloadMCP(ctx context.Context, url, path string, identities []age.Identit
 	}
 	res, err := pixeldrain.Default.File.GetFileInfoContext(
 		ctx,
-		file.NewGetFileInfoParams().WithID(getID(url)), authInfo)
+		file.NewGetFileInfoParamsWithTimeout(0).WithID(getID(url)), authInfo)
 	if err != nil {
 		return "", pixeldrain.NewError(err)
 	}
@@ -266,7 +266,7 @@ func downloadMCP(ctx context.Context, url, path string, identities []age.Identit
 	}
 	_, _, err = pixeldrain.Default.File.DownloadFileContext(
 		ctx,
-		file.NewDownloadFileParams().WithID(conv.Value(res.Payload.ID)),
+		file.NewDownloadFileParamsWithTimeout(0).WithID(conv.Value(res.Payload.ID)),
 		authInfo, out)
 	closeErr := out.Close()
 	if err != nil {

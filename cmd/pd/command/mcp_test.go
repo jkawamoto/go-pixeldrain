@@ -22,6 +22,7 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+	"time"
 
 	"filippo.io/age"
 	"github.com/go-openapi/runtime"
@@ -169,15 +170,17 @@ func TestMCPConfiguredIdentity(t *testing.T) {
 	}
 	m := mock.NewMockClientService(gomock.NewController(t))
 	RegisterMock(t, m)
+	callCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
 	for _, tc := range []struct{ name, content string }{{"secret.age", encrypted.String()}, {"plain.txt", "plain"}} {
-		m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).Return(&file.GetFileInfoOK{Payload: &models.FileInfo{ID: new("id"), Name: tc.name}}, nil)
-		m.EXPECT().DownloadFile(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(
-			func(_ *file.DownloadFileParams, _ runtime.ClientAuthInfoWriter, out io.Writer, _ ...file.ClientOption) (*file.DownloadFileOK, *file.DownloadFilePartialContent, error) {
+		m.EXPECT().GetFileInfoContext(gomock.Any(), gomock.Any(), gomock.Any()).Return(&file.GetFileInfoOK{Payload: &models.FileInfo{ID: new("id"), Name: tc.name}}, nil)
+		m.EXPECT().DownloadFileContext(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(
+			func(_ context.Context, _ *file.DownloadFileParams, _ runtime.ClientAuthInfoWriter, out io.Writer, _ ...file.ClientOption) (*file.DownloadFileOK, *file.DownloadFilePartialContent, error) {
 				_, err := io.WriteString(out, tc.content)
 				return &file.DownloadFileOK{}, nil, err
 			})
 		path := filepath.Join(dir, tc.name+".out")
-		result, err := client.CallTool(ctx, &mcp.CallToolParams{Name: "download_file", Arguments: map[string]any{"url": "https://pixeldrain.com/u/id", "path": path}})
+		result, err := client.CallTool(callCtx, &mcp.CallToolParams{Name: "download_file", Arguments: map[string]any{"url": "https://pixeldrain.com/u/id", "path": path}})
 		if err != nil || result.IsError {
 			t.Fatalf("download %s: %v %v", tc.name, result, err)
 		}
@@ -270,9 +273,9 @@ func TestMCPEncryptedTransfer(t *testing.T) {
 	if _, err := uploadMCP(context.Background(), "secret.txt", strings.NewReader("secret"), []age.Recipient{identity.Recipient()}, nil); err != nil {
 		t.Fatal(err)
 	}
-	m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).Return(&file.GetFileInfoOK{Payload: &models.FileInfo{ID: new("id"), Name: "secret.txt.age"}}, nil).Times(3)
-	m.EXPECT().DownloadFile(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(
-		func(_ *file.DownloadFileParams, _ runtime.ClientAuthInfoWriter, w io.Writer, _ ...file.ClientOption) (*file.DownloadFileOK, *file.DownloadFilePartialContent, error) {
+	m.EXPECT().GetFileInfoContext(gomock.Any(), gomock.Any(), gomock.Any()).Return(&file.GetFileInfoOK{Payload: &models.FileInfo{ID: new("id"), Name: "secret.txt.age"}}, nil).Times(3)
+	m.EXPECT().DownloadFileContext(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(
+		func(_ context.Context, _ *file.DownloadFileParams, _ runtime.ClientAuthInfoWriter, w io.Writer, _ ...file.ClientOption) (*file.DownloadFileOK, *file.DownloadFilePartialContent, error) {
 			_, err := w.Write(ciphertext)
 			return &file.DownloadFileOK{}, nil, err
 		}).Times(3)
