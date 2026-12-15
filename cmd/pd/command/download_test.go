@@ -22,7 +22,6 @@ import (
 	"filippo.io/age"
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/runtime/client"
-	"github.com/go-openapi/swag"
 	"github.com/golang/mock/gomock"
 	"github.com/urfave/cli/v2"
 
@@ -53,12 +52,14 @@ func expectMatchFile(t *testing.T, file1, file2 string) {
 }
 
 type GetFileInfoFunc = func(
+	context.Context,
 	*file.GetFileInfoParams,
 	runtime.ClientAuthInfoWriter,
 	...file.ClientOption,
 ) (*file.GetFileInfoOK, error)
 
 type DownloadFileFunc = func(
+	context.Context,
 	*file.DownloadFileParams,
 	runtime.ClientAuthInfoWriter,
 	io.Writer,
@@ -67,7 +68,7 @@ type DownloadFileFunc = func(
 
 func TestCmdDownload(t *testing.T) {
 	apiKey := "test-key"
-	identity, err := age.GenerateX25519Identity()
+	identity, err := age.GenerateHybridIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -75,6 +76,7 @@ func TestCmdDownload(t *testing.T) {
 
 	getFileInfo := func(ctx context.Context, encrypted bool) GetFileInfoFunc {
 		return func(
+			_ context.Context,
 			params *file.GetFileInfoParams,
 			authInfo runtime.ClientAuthInfoWriter,
 			opts ...file.ClientOption,
@@ -91,7 +93,7 @@ func TestCmdDownload(t *testing.T) {
 			}
 			return &file.GetFileInfoOK{
 				Payload: &models.FileInfo{
-					ID:   swag.String(params.ID),
+					ID:   new(params.ID),
 					Name: params.ID + ext,
 					Size: info.Size(),
 				},
@@ -101,6 +103,7 @@ func TestCmdDownload(t *testing.T) {
 	}
 	downloadFile := func(ctx context.Context, recipient age.Recipient, startByte int64) DownloadFileFunc {
 		return func(
+			_ context.Context,
 			params *file.DownloadFileParams,
 			authInfo runtime.ClientAuthInfoWriter,
 			writer io.Writer,
@@ -170,8 +173,8 @@ func TestCmdDownload(t *testing.T) {
 			init: func(t *testing.T, ctx context.Context, m *mock.MockClientService, dir string) {
 				t.Helper()
 
-				m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false))
-				m.EXPECT().DownloadFile(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(downloadFile(ctx, nil, 0))
+				m.EXPECT().GetFileInfoContext(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false))
+				m.EXPECT().DownloadFileContext(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(downloadFile(ctx, nil, 0))
 			},
 			args:   func(dir string) []string { return []string{pixeldrain.DownloadURL("doc.go")} },
 			expect: []string{"doc.go"},
@@ -181,8 +184,8 @@ func TestCmdDownload(t *testing.T) {
 			init: func(t *testing.T, ctx context.Context, m *mock.MockClientService, dir string) {
 				t.Helper()
 
-				m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false))
-				m.EXPECT().DownloadFile(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(downloadFile(ctx, nil, 0))
+				m.EXPECT().GetFileInfoContext(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false))
+				m.EXPECT().DownloadFileContext(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(downloadFile(ctx, nil, 0))
 			},
 			args: func(dir string) []string {
 				return []string{"--filename", "renamed.txt", pixeldrain.DownloadURL("doc.go")}
@@ -195,11 +198,11 @@ func TestCmdDownload(t *testing.T) {
 				t.Helper()
 
 				m.EXPECT().
-					GetFileInfo(gomock.Any(), gomock.Any()).
+					GetFileInfoContext(gomock.Any(), gomock.Any(), gomock.Any()).
 					DoAndReturn(getFileInfo(ctx, false)).
 					Times(2)
 				m.EXPECT().
-					DownloadFile(gomock.Any(), gomock.Any(), gomock.Any()).
+					DownloadFileContext(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).
 					DoAndReturn(downloadFile(ctx, nil, 0)).
 					Times(2)
 			},
@@ -213,7 +216,7 @@ func TestCmdDownload(t *testing.T) {
 			init: func(t *testing.T, ctx context.Context, m *mock.MockClientService, dir string) {
 				t.Helper()
 
-				m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false)).Times(2)
+				m.EXPECT().GetFileInfoContext(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false)).Times(2)
 			},
 			args: func(dir string) []string {
 				return []string{"--filename", "renamed.txt", pixeldrain.DownloadURL("doc.go"), pixeldrain.DownloadURL("download.go")}
@@ -226,8 +229,9 @@ func TestCmdDownload(t *testing.T) {
 				t.Helper()
 
 				m.EXPECT().
-					GetFileList(gomock.Any(), gomock.Any()).
+					GetFileListContext(gomock.Any(), gomock.Any(), gomock.Any()).
 					DoAndReturn(func(
+						_ context.Context,
 						params *list.GetFileListParams,
 						authInfo runtime.ClientAuthInfoWriter,
 						opts ...list.ClientOption,
@@ -242,11 +246,11 @@ func TestCmdDownload(t *testing.T) {
 							Payload: &models.GetFileListResponse{
 								Files: []*models.FileInfo{
 									{
-										ID:   swag.String("doc.go"),
+										ID:   new("doc.go"),
 										Name: "doc.go.download",
 									},
 									{
-										ID:   swag.String("download.go"),
+										ID:   new("download.go"),
 										Name: "download.go.download",
 									},
 								},
@@ -257,7 +261,7 @@ func TestCmdDownload(t *testing.T) {
 					})
 
 				m.EXPECT().
-					DownloadFile(gomock.Any(), gomock.Any(), gomock.Any()).
+					DownloadFileContext(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).
 					DoAndReturn(downloadFile(ctx, nil, 0)).
 					Times(2)
 			},
@@ -274,9 +278,9 @@ func TestCmdDownload(t *testing.T) {
 					t.Fatal(err)
 				}
 
-				m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, true))
+				m.EXPECT().GetFileInfoContext(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, true))
 				m.EXPECT().
-					DownloadFile(gomock.Any(), gomock.Any(), gomock.Any()).
+					DownloadFileContext(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).
 					DoAndReturn(downloadFile(ctx, recipient, 0))
 			},
 			args: func(dir string) []string {
@@ -290,7 +294,7 @@ func TestCmdDownload(t *testing.T) {
 				if err := os.WriteFile(filepath.Join(dir, "doc.go.download"), []byte("original"), 0644); err != nil {
 					t.Fatal(err)
 				}
-				m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false))
+				m.EXPECT().GetFileInfoContext(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false))
 			},
 			args:      func(dir string) []string { return []string{pixeldrain.DownloadURL("doc.go")} },
 			unchanged: "original",
@@ -302,8 +306,8 @@ func TestCmdDownload(t *testing.T) {
 				if err := os.WriteFile(filepath.Join(dir, "doc.go.download"), []byte("original"), 0644); err != nil {
 					t.Fatal(err)
 				}
-				m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false))
-				m.EXPECT().DownloadFile(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(downloadFile(ctx, nil, 0))
+				m.EXPECT().GetFileInfoContext(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false))
+				m.EXPECT().DownloadFileContext(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(downloadFile(ctx, nil, 0))
 			},
 			args:   func(dir string) []string { return []string{"--force", pixeldrain.DownloadURL("doc.go")} },
 			expect: []string{"doc.go"},
@@ -314,8 +318,8 @@ func TestCmdDownload(t *testing.T) {
 				if err := os.WriteFile(filepath.Join(dir, "doc.go.download"), []byte("original"), 0644); err != nil {
 					t.Fatal(err)
 				}
-				m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false))
-				m.EXPECT().DownloadFile(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(downloadFile(ctx, nil, 0))
+				m.EXPECT().GetFileInfoContext(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false))
+				m.EXPECT().DownloadFileContext(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(downloadFile(ctx, nil, 0))
 			},
 			args:   func(dir string) []string { return []string{"--force", "--continue", pixeldrain.DownloadURL("doc.go")} },
 			expect: []string{"doc.go"},
@@ -335,8 +339,9 @@ func TestCmdDownload(t *testing.T) {
 					t.Fatal(err)
 				}
 
-				m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false))
-				m.EXPECT().DownloadFile(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(func(
+				m.EXPECT().GetFileInfoContext(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(getFileInfo(ctx, false))
+				m.EXPECT().DownloadFileContext(gomock.Any(), gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(func(
+					requestCtx context.Context,
 					params *file.DownloadFileParams,
 					authInfo runtime.ClientAuthInfoWriter,
 					writer io.Writer,
@@ -355,7 +360,7 @@ func TestCmdDownload(t *testing.T) {
 					}
 
 					// Use the downloadFile logic with Range validation
-					return downloadFile(ctx, nil, int64(partialSize))(params, authInfo, writer, opts...)
+					return downloadFile(ctx, nil, int64(partialSize))(requestCtx, params, authInfo, writer, opts...)
 				})
 			},
 			args:   func(dir string) []string { return []string{"--continue", pixeldrain.DownloadURL("doc.go")} },

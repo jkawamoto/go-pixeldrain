@@ -1,6 +1,7 @@
 [English](README.md) | 日本語
 
 # pd (Pixeldrain CLI & MCP Server)
+
 [![Go application](https://github.com/jkawamoto/go-pixeldrain/actions/workflows/ci.yaml/badge.svg)](https://github.com/jkawamoto/go-pixeldrain/actions/workflows/ci.yaml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/jkawamoto/go-pixeldrain.svg)](https://pkg.go.dev/github.com/jkawamoto/go-pixeldrain)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
@@ -10,10 +11,13 @@
 
 ブラウザを開かずに、ターミナルやシェルスクリプト、AI ワークフローからファイルやアルバムをアップロード、ダウンロード、共有できます。
 
-
 <div align="center">
-<img src="./assets/header.png" alt="pd - Pixeldrain CLI & MCP tool" width="100%" />
-<small>ヘッダ画像は Muse（Muse Image）で生成しました。</small>
+  <img
+    src="./assets/header.png"
+    alt="pd - Pixeldrain CLI & MCP tool"
+    width="100%"
+  />
+  <small>ヘッダ画像は Muse（Muse Image）で生成しました。</small>
 </div>
 
 ## 特徴

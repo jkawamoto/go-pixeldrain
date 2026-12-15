@@ -23,6 +23,6 @@ func ExpectAuthInfoWritesAPIKey(t *testing.T, authInfo runtime.ClientAuthInfoWri
 		t.Fatal(err)
 	}
 	if s := strings.TrimPrefix(req.Headers.Get(runtime.HeaderAuthorization), "Bearer "); apiKey != s {
-		t.Errorf("expect api key, got %v", string(s))
+		t.Errorf("expect api key, got %v", s)
 	}
 }

@@ -1,6 +1,6 @@
 // error_test.go
 //
-// Copyright (c) 2018-2025 Junpei Kawamoto
+// Copyright (c) 2018-2026 Junpei Kawamoto
 //
 // This software is released under the MIT License.
 //
@@ -12,8 +12,6 @@ import (
 	"context"
 	"errors"
 	"testing"
-
-	"github.com/go-openapi/swag"
 
 	"github.com/jkawamoto/go-pixeldrain/models"
 )
@@ -45,7 +43,7 @@ func TestNewError(t *testing.T) {
 		{
 			name: "API error",
 			err: newAPIError(&models.StandardError{
-				Message: swag.String(sampleMsg),
+				Message: new(sampleMsg),
 			}),
 			expect: sampleMsg,
 		},

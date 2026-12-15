@@ -3,8 +3,8 @@ info:
   title: Pixeldrain API
   version: "2025-02-09"
   description: >
-    API keys have permissions. If a key lacks a permission required by an endpoint,
-    the API returns HTTP 403 with the error value key_permission_denied.
+    API keys have permissions. If a key lacks a permission required by an endpoint, the API returns HTTP 403 with the error value key_permission_denied.
+
 host: pixeldrain.com
 basePath: /api
 schemes:
@@ -30,8 +30,8 @@ securityDefinitions:
     name: Authorization
     description: "Enter the value as: Bearer <api_key>"
 security:
-  - basicAuth: [ ]
-  - bearerAuth: [ ]
+  - basicAuth: []
+  - bearerAuth: []
 paths:
   /file:
     post:
@@ -39,9 +39,8 @@ paths:
         - file
       summary: Upload a file.
       description: >
-        Upload a file. I recommend that you use the PUT API instead of the POST API.
-        It’s easier to use and the multipart encoding of the POST API can cause performance issues in certain
-        environments.
+        Upload a file. I recommend that you use the PUT API instead of the POST API. It’s easier to use and the multipart encoding of the POST API can cause performance issues in certain environments.
+
       operationId: uploadFile
       consumes:
         - multipart/form-data
@@ -77,6 +76,7 @@ paths:
       summary: Upload a file.
       description: >
         Upload a file using the PUT API. The file should be sent as the raw request body.
+
       operationId: putFile
       consumes:
         - application/octet-stream
@@ -110,16 +110,10 @@ paths:
       description: >
         Returns the full file associated with the ID. Supports byte range requests for resumable downloads.
 
-        Warning: If a file is using too much bandwidth it can be rate limited.
-        The rate limit will be enabled if a file has three times more downloads than views.
-        The owner of a file can always download it.
-        When a file is rate limited the user will need to fill out a captcha in order to continue downloading the file.
-        The captcha will only appear on the file viewer page (pixeldrain.com/u/{id}).
-        Rate limiting has been added to prevent the spread of viruses and to stop hotlinking.
-        Hotlinking is only allowed when files are uploaded using a Pro account.
+        Warning: If a file is using too much bandwidth it can be rate limited. The rate limit will be enabled if a file has three times more downloads than views. The owner of a file can always download it. When a file is rate limited the user will need to fill out a captcha in order to continue downloading the file. The captcha will only appear on the file viewer page (pixeldrain.com/u/{id}). Rate limiting has been added to prevent the spread of viruses and to stop hotlinking. Hotlinking is only allowed when files are uploaded using a Pro account.
 
-        Pixeldrain also includes a virus scanner.
-        If a virus has been detected in a file the user will also have to fill in a captcha to download it.
+        Pixeldrain also includes a virus scanner. If a virus has been detected in a file the user will also have to fill in a captcha to download it.
+
       operationId: downloadFile
       produces:
         - application/octet-stream
@@ -134,15 +128,15 @@ paths:
           in: header
           required: false
           description: >
-            Specify the byte range to download. Format: "bytes=start-end" or "bytes=start-" for suffix.
-            Examples: "bytes=0-1023" (first 1024 bytes), "bytes=1024-" (from byte 1024 to end)
+            Specify the byte range to download. Format: "bytes=start-end" or "bytes=start-" for suffix. Examples: "bytes=0-1023" (first 1024 bytes), "bytes=1024-" (from byte 1024 to end)
+
         - name: If-Range
           type: string
           in: header
           required: false
           description: >
-            Make the range request conditional. Can be an ETag or a Last-Modified date.
-            If the resource has changed, the full file will be returned with 200 status instead of a partial response.
+            Make the range request conditional. Can be an ETag or a Last-Modified date. If the resource has changed, the full file will be returned with 200 status instead of a partial response.
+
       responses:
         200:
           description: The complete file output stream.
@@ -176,8 +170,8 @@ paths:
             Content-Range:
               type: string
               description: >
-                Specifies which part of the full entity is being returned.
-                Format: "bytes start-end/total" (e.g., "bytes 0-1023/146515")
+                Specifies which part of the full entity is being returned. Format: "bytes start-end/total" (e.g., "bytes 0-1023/146515")
+
             ETag:
               type: string
               description: Entity tag for the file, used for cache validation.
@@ -191,8 +185,8 @@ paths:
             type: file
         416:
           description: >
-            Range Not Satisfiable. The requested range is invalid or out of bounds.
-            This occurs when the requested byte range exceeds the file size or is malformed.
+            Range Not Satisfiable. The requested range is invalid or out of bounds. This occurs when the requested byte range exceeds the file size or is malformed.
+
           headers:
             Accept-Ranges:
               type: string
@@ -200,8 +194,8 @@ paths:
             Content-Range:
               type: string
               description: >
-                Indicates the acceptable range for the resource.
-                Format: "bytes */total" (e.g., "bytes */146515")
+                Indicates the acceptable range for the resource. Format: "bytes */total" (e.g., "bytes */146515")
+
           schema:
             $ref: "#/definitions/StandardError"
         default:
@@ -245,9 +239,8 @@ paths:
         - file
       summary: Retrieve information of a file.
       description: >
-        Returns information about one or more files.
-        You can also put a comma separated list of file IDs in the URL
-        and it will return an array of file info, instead of a single object.
+        Returns information about one or more files. You can also put a comma separated list of file IDs in the URL and it will return an array of file info, instead of a single object.
+
       operationId: getFileInfo
       parameters:
         - name: id
@@ -270,10 +263,8 @@ paths:
         - file
       summary: Get a thumbnail image representing the file
       description: >
-        Returns a PNG thumbnail image representing the file.
-        The thumbnail is always 100*100 px.
-        If the source file is parsable by imagemagick the thumbnail will be generated from the file,
-        if not it will be a generic mime type icon.
+        Returns a PNG thumbnail image representing the file. The thumbnail is always 100*100 px. If the source file is parsable by imagemagick the thumbnail will be generated from the file, if not it will be a generic mime type icon.
+
       operationId: getFileThumbnail
       produces:
         - image/png
@@ -294,9 +285,8 @@ paths:
       responses:
         200:
           description: >
-            A PNG image if a thumbnail can be generated.
-            If a thumbnail cannot be generated you will get a 301 redirect to an image representing the type of the
-            file.
+            A PNG image if a thumbnail can be generated. If a thumbnail cannot be generated you will get a 301 redirect to an image representing the type of the file.
+
         default:
           description: Error Response
           schema:
@@ -313,9 +303,8 @@ paths:
           in: body
           required: true
           description: >
-            POST body should be a JSON object, example below.
-            A list can contain maximally 5000 files.
-            If you try to add more the request will fail.
+            POST body should be a JSON object, example below. A list can contain maximally 5000 files. If you try to add more the request will fail.
+
           schema:
             $ref: "#/definitions/CreateFileListRequest"
       responses:
@@ -459,7 +448,6 @@ definitions:
         format: int64
         description: The number of files in the list
         example: 1234
-
   ListItem:
     required:
       - id
@@ -528,10 +516,8 @@ definitions:
         example: yay137
   StandardError:
     description: >
-      Error response. The value is a stable machine-readable code; the message may change.
-      A key missing a required permission returns HTTP 403 with value key_permission_denied.
-      For multiple_errors, errors contains the individual errors and the HTTP status is
-      400, or 500 if any individual error is a server error.
+      Error response. The value is a stable machine-readable code; the message may change. A key missing a required permission returns HTTP 403 with value key_permission_denied. For multiple_errors, errors contains the individual errors and the HTTP status is 400, or 500 if any individual error is a server error.
+
     required:
       - success
       - value

@@ -19,5 +19,5 @@ go get github.com/jkawamoto/go-pixeldrain
 
 ## Documentation & API Reference
 
-* Full Go package documentation and API references are hosted on [pkg.go.dev/github.com/jkawamoto/go-pixeldrain](https://pkg.go.dev/github.com/jkawamoto/go-pixeldrain).
-* Source code and examples are available on [GitHub](https://github.com/jkawamoto/go-pixeldrain).
+- Full Go package documentation and API references are hosted on [pkg.go.dev/github.com/jkawamoto/go-pixeldrain](https://pkg.go.dev/github.com/jkawamoto/go-pixeldrain).
+- Source code and examples are available on [GitHub](https://github.com/jkawamoto/go-pixeldrain).

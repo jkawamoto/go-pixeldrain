@@ -1,4 +1,16 @@
 repos:
+  - repo: https://github.com/golangci/golangci-lint
+    rev: v2.16.0
+    hooks:
+      - id: golangci-lint
+  - repo: https://github.com/google/yamlfmt
+    rev: v0.21.0
+    hooks:
+      - id: yamlfmt
+  - repo: https://github.com/APIDevTools/swagger-cli
+    rev: v4.0.4
+    hooks:
+      - id: swagger-validation
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
@@ -7,15 +19,25 @@ repos:
       - id: check-yaml
         args:
           - --allow-multiple-documents
-      - id: end-of-file-fixer
-        exclude: ^\.bumpversion\.cfg$
-      - id: trailing-whitespace
+      - id: check-toml
+      - id: check-case-conflict
+      - id: check-illegal-windows-names
       - id: detect-private-key
-  - repo: https://github.com/APIDevTools/swagger-cli
-    rev: v4.0.4
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: pretty-format-json
+        args:
+          - --autofix
+          - --no-sort-keys
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
     hooks:
-      - id: swagger-validation
-  - repo: https://github.com/golangci/golangci-lint
-    rev: v2.16.0
+      - id: actionlint
+  - repo: local
     hooks:
-      - id: golangci-lint
+      - id: dprint
+        name: run dprint
+        entry: dprint fmt
+        language: system
+        files: \.(toml|md)$
+        types: [text]

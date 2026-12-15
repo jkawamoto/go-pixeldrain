@@ -1,6 +1,6 @@
 // age.go
 //
-// Copyright (c) 2018-2025 Junpei Kawamoto
+// Copyright (c) 2018-2026 Junpei Kawamoto
 //
 // This software is released under the MIT License.
 //
@@ -49,10 +49,7 @@ func Encrypt(src io.ReadCloser, recipients []age.Recipient) io.ReadCloser {
 	r, w := io.Pipe()
 
 	var wg sync.WaitGroup
-	wg.Add(1)
-	go func() {
-		defer wg.Done()
-
+	wg.Go(func() {
 		var err error
 		defer func() {
 			if reason := recover(); reason != nil {
@@ -71,7 +68,7 @@ func Encrypt(src io.ReadCloser, recipients []age.Recipient) io.ReadCloser {
 
 		buf := make([]byte, BufferSize)
 		_, err = io.CopyBuffer(ew, src, buf)
-	}()
+	})
 
 	return waitReadCloser{
 		ReadCloser: r,

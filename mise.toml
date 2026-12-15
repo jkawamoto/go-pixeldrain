@@ -8,6 +8,7 @@ goreleaser = "latest"
 uv = "latest"
 fnox = "latest"
 hugo-extended = "latest"
+dprint = "latest"
 
 [secrets.fnox]
 
@@ -16,28 +17,39 @@ description = "Run the PixelDrain CLI application"
 run = "go run ./cmd/pd"
 secrets = ["PIXELDRAIN_API_KEY"]
 
+[tasks.test]
+description = "Run Go tests"
+run = "go test ./..."
+
 [tasks.generate]
 description = "Generate clients and mocks"
 run = [
     "go generate ./...",
-    "go mod tidy"
+    "go mod tidy",
 ]
+
+[tasks.pre-commit]
+description = "Run file checks and linting on all files"
+alias = "p"
+run = "uv tool run --with pre-commit-uv pre-commit run -a"
 
 [tasks.update]
 description = "Update dependencies, run tests and pre-commit hooks"
 run = [
     "go get -u ./...",
     "go mod tidy",
-    "go test ./...",
-    "uv tool run --with pre-commit-uv pre-commit autoupdate"
+    { task = "generate" },
+    { task = "test" },
+    { task = "update-pre-commit" },
 ]
-depends = "generate"
-depends_post = "pre-commit"
 
-[tasks.pre-commit]
-description = "Run file checks and linting on all files"
-alias = "p"
-run = "uv tool run --with pre-commit-uv pre-commit run -a"
+[tasks.update-pre-commit]
+description = "Update pre-commit hooks and run checks"
+run = [
+    "uv tool run --with pre-commit-uv pre-commit autoupdate",
+    { task = "pre-commit" },
+]
+hide = true
 
 [tasks.snapshot]
 description = "Build snapshot release with goreleaser"

@@ -1,6 +1,5 @@
 baseURL: "https://jkawamoto.github.io/go-pixeldrain/"
 title: "go-pixeldrain"
-
 module:
   imports:
     - path: github.com/imfing/hextra
@@ -21,14 +20,12 @@ module:
       target: archetypes
     - source: ../assets
       target: static/images
-
 markup:
   goldmark:
     renderer:
       unsafe: true
   highlight:
     noClasses: false
-
 menu:
   main:
     - name: Docs
@@ -43,7 +40,6 @@ menu:
       url: "https://github.com/jkawamoto/go-pixeldrain"
       params:
         icon: github
-
 params:
   navbar:
     displayTitle: true

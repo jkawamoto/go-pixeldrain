@@ -1,0 +1,16 @@
+{
+  "markdown": {},
+  "toml": {
+    "indentWidth": 4
+  },
+  "includes": [
+    "**/*.{toml,md}"
+  ],
+  "excludes": [
+    "docs/content/_index.md"
+  ],
+  "plugins": [
+    "npm:@dprint/markdown@0.31.1",
+    "npm:@dprint/toml@0.11.3"
+  ]
+}

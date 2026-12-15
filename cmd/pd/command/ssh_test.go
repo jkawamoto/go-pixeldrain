@@ -1,3 +1,11 @@
+// ssh_test.go
+//
+// Copyright (c) 2018-2026 Junpei Kawamoto
+//
+// This software is released under the MIT License.
+//
+// http://opensource.org/licenses/mit-license.php
+
 package command
 
 import (
@@ -91,7 +99,7 @@ func TestSSHEncryptedIdentityRequiresTerminal(t *testing.T) {
 }
 
 func TestDecryptReportsInvalidData(t *testing.T) {
-	id, err := age.GenerateX25519Identity()
+	id, err := age.GenerateHybridIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}
