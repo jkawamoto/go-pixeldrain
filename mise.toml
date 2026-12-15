@@ -8,6 +8,7 @@ goreleaser = "latest"
 uv = "latest"
 fnox = "latest"
 hugo-extended = "latest"
+dprint = "latest"
 
 [secrets.fnox]
 
@@ -24,7 +25,7 @@ run = "go test ./..."
 description = "Generate clients and mocks"
 run = [
     "go generate ./...",
-    "go mod tidy"
+    "go mod tidy",
 ]
 
 [tasks.update]
@@ -35,7 +36,7 @@ run = [
     { task = "generate" },
     { task = "test" },
     "uv tool run --with pre-commit-uv pre-commit autoupdate",
-    { task = "pre-commit" }
+    { task = "pre-commit" },
 ]
 
 [tasks.pre-commit]

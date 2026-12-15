@@ -50,12 +50,12 @@ Configure the command as `pd` and arguments as `["mcp"]`.
 
 The `pd mcp` server exposes the following tools:
 
-| Tool | Description |
-| :--- | :--- |
-| **`upload_files`** | Uploads one or more base64-encoded files (images, audio, zip archives) and returns a file or album URL. |
-| **`upload_text`** | Uploads text or markdown content as a file and returns the shareable link. |
-| **`download_file`** | Downloads a file from Pixeldrain to the specified local path. |
-| **`list_recipients`** | Lists the configured public key IDs for encrypted uploads. |
+| Tool                  | Description                                                                                             |
+| :-------------------- | :------------------------------------------------------------------------------------------------------ |
+| **`upload_files`**    | Uploads one or more base64-encoded files (images, audio, zip archives) and returns a file or album URL. |
+| **`upload_text`**     | Uploads text or markdown content as a file and returns the shareable link.                              |
+| **`download_file`**   | Downloads a file from Pixeldrain to the specified local path.                                           |
+| **`list_recipients`** | Lists the configured public key IDs for encrypted uploads.                                              |
 
 With these tools, AI assistants can easily create sharable links for generated artifacts, charts, or images, as well as fetch remote assets during interactive sessions.
 

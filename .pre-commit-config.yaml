@@ -8,7 +8,6 @@ repos:
         args:
           - --allow-multiple-documents
       - id: end-of-file-fixer
-        exclude: ^\.bumpversion\.cfg$
       - id: trailing-whitespace
       - id: detect-private-key
   - repo: https://github.com/APIDevTools/swagger-cli
@@ -19,3 +18,11 @@ repos:
     rev: v2.16.0
     hooks:
       - id: golangci-lint
+  - repo: local
+    hooks:
+      - id: dprint
+        name: run dprint
+        entry: dprint fmt
+        language: system
+        files: \.(toml|md)$
+        types: [text]

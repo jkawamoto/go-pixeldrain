@@ -1,6 +1,7 @@
 English | [日本語](README.ja.md)
 
 # pd (Pixeldrain CLI & MCP Server)
+
 [![Go application](https://github.com/jkawamoto/go-pixeldrain/actions/workflows/ci.yaml/badge.svg)](https://github.com/jkawamoto/go-pixeldrain/actions/workflows/ci.yaml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/jkawamoto/go-pixeldrain.svg)](https://pkg.go.dev/github.com/jkawamoto/go-pixeldrain)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
@@ -97,6 +98,7 @@ Add `pixeldrain` to your MCP configuration (e.g. `claude_desktop_config.json`):
 > Setting `PIXELDRAIN_API_KEY` is optional. If configured, files uploaded by the AI agent will belong to your Pixeldrain account.
 
 ### Available MCP Tools:
+
 - `upload_files`: Upload one or more files (images, audio, archives) and return a file or album URL. Each file uses `{name, data}`, where `data` can be a local file path, Base64, or a Base64 data URI.
 - `list_recipients`: List configured public key IDs for encrypted uploads. Start the server with `--age-recipients-dir` and/or `--ssh-recipients-dir`, each containing one public key per `.pub` file. Pass selected IDs as `recipients` to `upload_text` or `upload_files`.
 - Start `pd mcp --identity-file /path/to/key` to decrypt `.age` downloads with a local age identity or unencrypted SSH private key. MCP does not prompt for SSH key passphrases.
@@ -137,7 +139,8 @@ pd upload --recipient "ssh-ed25519 AAAA..." secret.pdf
 # Encrypt for multiple recipients using a file
 pd upload --recipient-file recipients.txt secret.pdf
 ```
-*(Uploaded files will automatically have the `.age` extension).*
+
+_(Uploaded files will automatically have the `.age` extension)._
 
 To decrypt upon download, provide your private key with `--identity`:
 
@@ -156,6 +159,7 @@ pd upload file.zip
 # Or via command flag:
 pd --api-key "your-api-key" upload file.zip
 ```
+
 API keys can be generated at [pixeldrain.com/user/api_keys](https://pixeldrain.com/user/api_keys).
 
 ## Installation
