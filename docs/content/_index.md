@@ -15,7 +15,7 @@ toc: false
 <div class="hx-mb-6">
   {{< hextra/hero-badge link="https://github.com/jkawamoto/go-pixeldrain/releases" >}}
   <div class="hx-w-2 hx-h-2 hx-rounded-full hx-bg-primary-400"></div>
-  <span>Latest Release v0.9.3 &middot; MCP Ready</span>
+  <span>{{% param "release" %}} &middot; MCP Ready</span>
   {{< icon name="arrow-circle-right" attributes="height=14" >}}
   {{< /hextra/hero-badge >}}
 </div>
