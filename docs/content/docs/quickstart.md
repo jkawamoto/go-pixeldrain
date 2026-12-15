@@ -18,7 +18,7 @@ brew install pixeldrain
 
 ### Go Install
 
-If you have Go installed (Go 1.24 or later recommended):
+If you have Go installed (Go 1.26 or later required):
 
 ```shell
 go install github.com/jkawamoto/go-pixeldrain/cmd/pd@latest
@@ -30,11 +30,11 @@ Download pre-compiled binaries for macOS, Linux, or Windows from the [GitHub Rel
 
 ---
 
-## Authentication (Optional)
+## Authentication
 
-`pd` works anonymously out-of-the-box. However, if you have a Pixeldrain account, configuring your API key allows you to manage files under your user account and keep track of your uploads.
+Uploads require a Pixeldrain API key. Downloads of public files do not generally require one.
 
-Get your API key at [pixeldrain.com/user/api_keys](https://pixeldrain.com/user/api_keys).
+Get your API key at [pixeldrain.com/user/api_keys](https://pixeldrain.com/user/api_keys) and grant it the permissions needed for your operations. Insufficient permissions result in HTTP 403 (`key_permission_denied`).
 
 You can supply the API key in either of two ways:
 
@@ -97,6 +97,13 @@ To download all files from an album non-interactively:
 pd download --all https://pixeldrain.com/l/xxxxxx
 ```
 
+Existing destination files are not overwritten by default. Use `--continue` (`-C`) to resume a partial download or skip files that already exist with matching sizes, or `--force` to overwrite existing files (ignoring `--continue` if both are specified):
+
+```shell
+pd download --continue https://pixeldrain.com/u/xxxxxx
+pd download --force https://pixeldrain.com/u/xxxxxx
+```
+
 ---
 
 ## Advanced Unix Pipelines
@@ -121,8 +128,9 @@ Stream directory archives directly to Pixeldrain without intermediate disk write
 tar zcf - ~/Projects/my-app | pd upload -- -:my-app.tar.gz
 ```
 
-And download/extract in a single pipeline:
+Then download and extract the archive (`pd download` saves files to disk rather than writing to `stdout`):
 
 ```shell
-pd download <file-id> | tar zxf - -C ~/Downloads
+pd download -o ~/Downloads https://pixeldrain.com/u/xxxxxx
+tar zxf ~/Downloads/my-app.tar.gz -C ~/Downloads
 ```

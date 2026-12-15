@@ -34,11 +34,11 @@ func Example_upload() {
 		}
 	}()
 
-	// Upload the file with the default client. API key can be empty.
+	// Upload the file with the default client using an API key.
 	res, err := pixeldrain.Default.File.PutFileContext(
 		context.Background(),
 		file.NewPutFileParams().WithName("example.txt").WithFile(f),
-		client.BasicAuth("", "YOUR API KEY IF NECESSARY"),
+		client.BearerToken(os.Getenv("PIXELDRAIN_API_KEY")),
 	)
 	if err != nil {
 		log.Fatal(err)
@@ -54,13 +54,13 @@ func Example_upload() {
 func Example_download() {
 	ctx := context.Background()
 	id := "FILE_ID"
-	apiKey := "YOUR API KEY IF NECESSARY"
+	apiKey := os.Getenv("PIXELDRAIN_API_KEY")
 
 	//  Get the file information.
 	info, err := pixeldrain.Default.File.GetFileInfoContext(
 		ctx,
 		file.NewGetFileInfoParamsWithTimeout(0).WithID(id),
-		client.BasicAuth("", apiKey),
+		client.BearerToken(apiKey),
 	)
 	if err != nil {
 		log.Fatal(err)
@@ -81,7 +81,7 @@ func Example_download() {
 	_, _, err = pixeldrain.Default.File.DownloadFileContext(
 		ctx,
 		file.NewDownloadFileParamsWithTimeout(0).WithID(id),
-		client.BasicAuth("", apiKey),
+		client.BearerToken(apiKey),
 		f,
 	)
 	if err != nil {

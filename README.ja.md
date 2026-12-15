@@ -27,15 +27,16 @@
 - **アルバム**: `--album` で複数のファイルをまとめ、一つの Pixeldrain アルバム URL を取得できます。
 - **エンドツーエンド暗号化**: [age](https://github.com/FiloSottile/age) または SSH の公開鍵を使い、アップロード前にクライアント側でファイルを暗号化できます。
 - **Unix パイプラインへの対応**: 標準入力からデータを直接渡したり、`tar` でディレクトリ全体をストリームとして渡したりできます。
-- **任意のアカウント連携**: 設定なしで匿名利用できるほか、[Pixeldrain API キー](https://pixeldrain.com/user/api_keys)を使ってファイルをアカウントで管理できます。
+- **アカウント認証**: [Pixeldrain API キー](https://pixeldrain.com/user/api_keys)を使ってファイルをアップロードし、管理できます。
 
 ## クイックスタート
 
 ### ファイルやメディアのアップロード
 
-ファイルを Pixeldrain にアップロードし、ダウンロードリンクを取得します。
+API キーを設定し、ファイルを Pixeldrain にアップロードしてダウンロードリンクを取得します。
 
 ```shell
+export PIXELDRAIN_API_KEY="your-api-key"
 pd upload artwork.png
 # => https://pixeldrain.com/u/xxxxxx
 ```
@@ -69,6 +70,13 @@ pd download --all https://pixeldrain.com/l/xxxxxx
 # 保存先ディレクトリまたはファイル名を指定
 pd download -o ./downloads https://pixeldrain.com/u/xxxxxx
 pd download --filename custom.png https://pixeldrain.com/u/xxxxxx
+
+# 未完了のダウンロードを再開、または同一サイズの既存ファイルをスキップ
+# （デフォルトでは既存ファイルは上書きされません）
+pd download --continue https://pixeldrain.com/u/xxxxxx
+
+# 既存ファイルを上書き（--continue と同時指定時は --continue を無視）
+pd download --force https://pixeldrain.com/u/xxxxxx
 ```
 
 ## MCP サーバー（AI 連携）
@@ -100,7 +108,7 @@ MCP の設定ファイル（`claude_desktop_config.json` など）に `pixeldrai
 ```
 
 > [!NOTE]
-> `PIXELDRAIN_API_KEY` の設定は任意です。設定すると、AI エージェントがアップロードしたファイルは指定した Pixeldrain アカウントに紐づきます。
+> アップロードには、必要な権限を持つ `PIXELDRAIN_API_KEY` の設定が必要です。公開ファイルのダウンロードには通常 API キーは必要ありません。
 
 ### 利用できる MCP ツール
 
@@ -155,7 +163,7 @@ pd download --identity ~/.ssh/id_ed25519 https://pixeldrain.com/u/xxxxxx
 
 ### アカウント認証
 
-アップロードしたファイルを Pixeldrain アカウントに紐づけるには、`--api-key` フラグまたは `PIXELDRAIN_API_KEY` 環境変数で API キーを指定します。
+アップロードには API キーが必要です。`--api-key` フラグまたは `PIXELDRAIN_API_KEY` 環境変数で指定します。
 
 ```shell
 export PIXELDRAIN_API_KEY="your-api-key"
@@ -165,7 +173,7 @@ pd upload file.zip
 pd --api-key "your-api-key" upload file.zip
 ```
 
-API キーは [pixeldrain.com/user/api_keys](https://pixeldrain.com/user/api_keys) で生成できます。
+API キーは [pixeldrain.com/user/api_keys](https://pixeldrain.com/user/api_keys) で生成できます。実行する操作に必要な権限をキーに付与してください。権限が不足すると HTTP 403（`key_permission_denied`）が返されます。
 
 ## インストール
 

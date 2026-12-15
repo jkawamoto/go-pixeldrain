@@ -14,7 +14,7 @@ Pixeldrain is a reliable and fast file-sharing and cloud storage service. `pd` b
 - **Command Line Interface (`pd`)**: Upload, download, create albums, and manage files without touching a web browser.
 - **Model Context Protocol (`pd mcp`)**: Seamlessly connect Pixeldrain file capabilities to AI agents (Claude Desktop, Cursor, etc.).
 - **End-to-End Encryption**: Encrypt files client-side before sending them to the cloud using [age](https://github.com/FiloSottile/age) or SSH keys.
-- **Unix Pipelines**: Native support for `stdin`, `stdout`, and `tar` streaming.
+- **Unix Pipelines**: Native support for `stdin` and `tar` streaming.
 - **Go SDK**: Programmatic access to the Pixeldrain REST API v2 in Go applications.
 
 ## Table of Contents
