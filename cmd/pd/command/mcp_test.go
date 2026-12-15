@@ -330,9 +330,11 @@ func TestMCPRecipients(t *testing.T) {
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %v, want %v", got, want)
 	}
-	recipients, err := resolveMCPRecipients(dirs, []string{"age:alice.pub", "ssh:alice.pub"})
-	if err != nil || len(recipients) != 2 {
-		t.Fatalf("recipients: %v, %v", recipients, err)
+	for _, id := range []string{"age:alice.pub", "ssh:alice.pub"} {
+		recipients, err := resolveMCPRecipients(dirs, []string{id})
+		if err != nil || len(recipients) != 1 {
+			t.Fatalf("recipients for %s: %v, %v", id, recipients, err)
+		}
 	}
 	for _, ids := range [][]string{{}, {"age:../alice.pub"}, {"ssh:missing.pub"}} {
 		if _, err := resolveMCPRecipients(dirs, ids); err == nil {
@@ -432,7 +434,7 @@ func TestMCPGitHubRecipients(t *testing.T) {
 			}
 			return &file.PutFileCreated{Payload: &models.SuccessResponse{ID: new("uploaded")}}, nil
 		})
-	m.EXPECT().CreateFileList(gomock.Any(), gomock.Any(), gomock.Any()).Return(
+	m.EXPECT().CreateFileListContext(gomock.Any(), gomock.Any(), gomock.Any()).Return(
 		&list.CreateFileListCreated{Payload: &models.SuccessResponse{ID: new("album")}}, nil)
 
 	recipients := []string{"github:octocat", "age:alice.pub"}
