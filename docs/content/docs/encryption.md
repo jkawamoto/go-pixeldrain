@@ -47,6 +47,10 @@ To download and decrypt the file automatically, pass your private identity file 
 pd download --identity ~/.ssh/id_ed25519 https://pixeldrain.com/u/xxxxxx
 ```
 
+Use `--identity -` to read the identity from standard input, for example:
+`cat key.txt | pd download --identity - https://pixeldrain.com/u/xxxxxx`.
+Passphrase-protected SSH keys require an interactive terminal.
+
 SSH Ed25519 and RSA private keys are supported. If the key is protected by a
 passphrase, `pd` prompts for it in a terminal.
 

@@ -108,7 +108,7 @@ var Commands = []*cli.Command{
 				Name:     FlagIdentity,
 				Aliases:  []string{"i"},
 				Category: "End-to-end encryption",
-				Usage:    "Use the identity file at `PATH` (overrides PD_IDENTITY).",
+				Usage:    "Use the identity file at `PATH`, or - for standard input (overrides PD_IDENTITY).",
 			},
 		},
 	}, {

@@ -140,7 +140,13 @@ func CmdDownload(c *cli.Context) error {
 
 	var identities []age.Identity
 	if name := c.String(FlagIdentity); name != "" {
-		res, err := parseIdentityFile(c, name)
+		var res []age.Identity
+		var err error
+		if name == "-" {
+			res, err = parseIdentityReader(c, c.App.Reader)
+		} else {
+			res, err = parseIdentityFile(c, name)
+		}
 		if err != nil {
 			return cli.Exit(err, status.InvalidArgument)
 		}
@@ -236,7 +242,11 @@ func parseIdentityFile(c *cli.Context, name string) (_ []age.Identity, err error
 	defer func() {
 		err = errors.Join(err, f.Close())
 	}()
-	data, err := io.ReadAll(io.LimitReader(f, 1<<24+1))
+	return parseIdentityReader(c, f)
+}
+
+func parseIdentityReader(c *cli.Context, r io.Reader) ([]age.Identity, error) {
+	data, err := io.ReadAll(io.LimitReader(r, 1<<24+1))
 	if err != nil {
 		return nil, err
 	}
