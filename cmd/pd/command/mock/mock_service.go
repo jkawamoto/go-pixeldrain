@@ -79,6 +79,86 @@ func (mr *MockClientServiceMockRecorder) CreateFileListContext(ctx, params, auth
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateFileListContext", reflect.TypeOf((*MockClientService)(nil).CreateFileListContext), varargs...)
 }
 
+// CreateUserInvoice mocks base method.
+func (m *MockClientService) CreateUserInvoice(params *user.CreateUserInvoiceParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.CreateUserInvoiceOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "CreateUserInvoice", varargs...)
+	ret0, _ := ret[0].(*user.CreateUserInvoiceOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CreateUserInvoice indicates an expected call of CreateUserInvoice.
+func (mr *MockClientServiceMockRecorder) CreateUserInvoice(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateUserInvoice", reflect.TypeOf((*MockClientService)(nil).CreateUserInvoice), varargs...)
+}
+
+// CreateUserInvoiceContext mocks base method.
+func (m *MockClientService) CreateUserInvoiceContext(ctx context.Context, params *user.CreateUserInvoiceParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.CreateUserInvoiceOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "CreateUserInvoiceContext", varargs...)
+	ret0, _ := ret[0].(*user.CreateUserInvoiceOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CreateUserInvoiceContext indicates an expected call of CreateUserInvoiceContext.
+func (mr *MockClientServiceMockRecorder) CreateUserInvoiceContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateUserInvoiceContext", reflect.TypeOf((*MockClientService)(nil).CreateUserInvoiceContext), varargs...)
+}
+
+// CreateUserSession mocks base method.
+func (m *MockClientService) CreateUserSession(params *user.CreateUserSessionParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.CreateUserSessionCreated, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "CreateUserSession", varargs...)
+	ret0, _ := ret[0].(*user.CreateUserSessionCreated)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CreateUserSession indicates an expected call of CreateUserSession.
+func (mr *MockClientServiceMockRecorder) CreateUserSession(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateUserSession", reflect.TypeOf((*MockClientService)(nil).CreateUserSession), varargs...)
+}
+
+// CreateUserSessionContext mocks base method.
+func (m *MockClientService) CreateUserSessionContext(ctx context.Context, params *user.CreateUserSessionParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.CreateUserSessionCreated, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "CreateUserSessionContext", varargs...)
+	ret0, _ := ret[0].(*user.CreateUserSessionCreated)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// CreateUserSessionContext indicates an expected call of CreateUserSessionContext.
+func (mr *MockClientServiceMockRecorder) CreateUserSessionContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateUserSessionContext", reflect.TypeOf((*MockClientService)(nil).CreateUserSessionContext), varargs...)
+}
+
 // DeleteFile mocks base method.
 func (m *MockClientService) DeleteFile(params *file.DeleteFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...file.ClientOption) (*file.DeleteFileOK, error) {
 	m.ctrl.T.Helper()
@@ -117,6 +197,126 @@ func (mr *MockClientServiceMockRecorder) DeleteFileContext(ctx, params, authInfo
 	mr.mock.ctrl.T.Helper()
 	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteFileContext", reflect.TypeOf((*MockClientService)(nil).DeleteFileContext), varargs...)
+}
+
+// DeleteUser mocks base method.
+func (m *MockClientService) DeleteUser(params *user.DeleteUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.DeleteUserOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "DeleteUser", varargs...)
+	ret0, _ := ret[0].(*user.DeleteUserOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DeleteUser indicates an expected call of DeleteUser.
+func (mr *MockClientServiceMockRecorder) DeleteUser(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteUser", reflect.TypeOf((*MockClientService)(nil).DeleteUser), varargs...)
+}
+
+// DeleteUserContext mocks base method.
+func (m *MockClientService) DeleteUserContext(ctx context.Context, params *user.DeleteUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.DeleteUserOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "DeleteUserContext", varargs...)
+	ret0, _ := ret[0].(*user.DeleteUserOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DeleteUserContext indicates an expected call of DeleteUserContext.
+func (mr *MockClientServiceMockRecorder) DeleteUserContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteUserContext", reflect.TypeOf((*MockClientService)(nil).DeleteUserContext), varargs...)
+}
+
+// DeleteUserEmail mocks base method.
+func (m *MockClientService) DeleteUserEmail(params *user.DeleteUserEmailParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.DeleteUserEmailOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "DeleteUserEmail", varargs...)
+	ret0, _ := ret[0].(*user.DeleteUserEmailOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DeleteUserEmail indicates an expected call of DeleteUserEmail.
+func (mr *MockClientServiceMockRecorder) DeleteUserEmail(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteUserEmail", reflect.TypeOf((*MockClientService)(nil).DeleteUserEmail), varargs...)
+}
+
+// DeleteUserEmailContext mocks base method.
+func (m *MockClientService) DeleteUserEmailContext(ctx context.Context, params *user.DeleteUserEmailParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.DeleteUserEmailOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "DeleteUserEmailContext", varargs...)
+	ret0, _ := ret[0].(*user.DeleteUserEmailOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DeleteUserEmailContext indicates an expected call of DeleteUserEmailContext.
+func (mr *MockClientServiceMockRecorder) DeleteUserEmailContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteUserEmailContext", reflect.TypeOf((*MockClientService)(nil).DeleteUserEmailContext), varargs...)
+}
+
+// DeleteUserSession mocks base method.
+func (m *MockClientService) DeleteUserSession(params *user.DeleteUserSessionParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.DeleteUserSessionOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "DeleteUserSession", varargs...)
+	ret0, _ := ret[0].(*user.DeleteUserSessionOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DeleteUserSession indicates an expected call of DeleteUserSession.
+func (mr *MockClientServiceMockRecorder) DeleteUserSession(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteUserSession", reflect.TypeOf((*MockClientService)(nil).DeleteUserSession), varargs...)
+}
+
+// DeleteUserSessionContext mocks base method.
+func (m *MockClientService) DeleteUserSessionContext(ctx context.Context, params *user.DeleteUserSessionParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.DeleteUserSessionOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "DeleteUserSessionContext", varargs...)
+	ret0, _ := ret[0].(*user.DeleteUserSessionOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DeleteUserSessionContext indicates an expected call of DeleteUserSessionContext.
+func (mr *MockClientServiceMockRecorder) DeleteUserSessionContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteUserSessionContext", reflect.TypeOf((*MockClientService)(nil).DeleteUserSessionContext), varargs...)
 }
 
 // DownloadFile mocks base method.
@@ -281,6 +481,166 @@ func (mr *MockClientServiceMockRecorder) GetFileThumbnailContext(ctx, params, au
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetFileThumbnailContext", reflect.TypeOf((*MockClientService)(nil).GetFileThumbnailContext), varargs...)
 }
 
+// GetUser mocks base method.
+func (m *MockClientService) GetUser(params *user.GetUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.GetUserOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetUser", varargs...)
+	ret0, _ := ret[0].(*user.GetUserOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUser indicates an expected call of GetUser.
+func (mr *MockClientServiceMockRecorder) GetUser(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUser", reflect.TypeOf((*MockClientService)(nil).GetUser), varargs...)
+}
+
+// GetUserActivity mocks base method.
+func (m *MockClientService) GetUserActivity(params *user.GetUserActivityParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.GetUserActivityOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetUserActivity", varargs...)
+	ret0, _ := ret[0].(*user.GetUserActivityOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserActivity indicates an expected call of GetUserActivity.
+func (mr *MockClientServiceMockRecorder) GetUserActivity(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserActivity", reflect.TypeOf((*MockClientService)(nil).GetUserActivity), varargs...)
+}
+
+// GetUserActivityContext mocks base method.
+func (m *MockClientService) GetUserActivityContext(ctx context.Context, params *user.GetUserActivityParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.GetUserActivityOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetUserActivityContext", varargs...)
+	ret0, _ := ret[0].(*user.GetUserActivityOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserActivityContext indicates an expected call of GetUserActivityContext.
+func (mr *MockClientServiceMockRecorder) GetUserActivityContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserActivityContext", reflect.TypeOf((*MockClientService)(nil).GetUserActivityContext), varargs...)
+}
+
+// GetUserContext mocks base method.
+func (m *MockClientService) GetUserContext(ctx context.Context, params *user.GetUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.GetUserOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetUserContext", varargs...)
+	ret0, _ := ret[0].(*user.GetUserOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserContext indicates an expected call of GetUserContext.
+func (mr *MockClientServiceMockRecorder) GetUserContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserContext", reflect.TypeOf((*MockClientService)(nil).GetUserContext), varargs...)
+}
+
+// GetUserTimeSeries mocks base method.
+func (m *MockClientService) GetUserTimeSeries(params *user.GetUserTimeSeriesParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.GetUserTimeSeriesOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetUserTimeSeries", varargs...)
+	ret0, _ := ret[0].(*user.GetUserTimeSeriesOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserTimeSeries indicates an expected call of GetUserTimeSeries.
+func (mr *MockClientServiceMockRecorder) GetUserTimeSeries(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserTimeSeries", reflect.TypeOf((*MockClientService)(nil).GetUserTimeSeries), varargs...)
+}
+
+// GetUserTimeSeriesContext mocks base method.
+func (m *MockClientService) GetUserTimeSeriesContext(ctx context.Context, params *user.GetUserTimeSeriesParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.GetUserTimeSeriesOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetUserTimeSeriesContext", varargs...)
+	ret0, _ := ret[0].(*user.GetUserTimeSeriesOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserTimeSeriesContext indicates an expected call of GetUserTimeSeriesContext.
+func (mr *MockClientServiceMockRecorder) GetUserTimeSeriesContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserTimeSeriesContext", reflect.TypeOf((*MockClientService)(nil).GetUserTimeSeriesContext), varargs...)
+}
+
+// GetUserTransactions mocks base method.
+func (m *MockClientService) GetUserTransactions(params *user.GetUserTransactionsParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.GetUserTransactionsOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetUserTransactions", varargs...)
+	ret0, _ := ret[0].(*user.GetUserTransactionsOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserTransactions indicates an expected call of GetUserTransactions.
+func (mr *MockClientServiceMockRecorder) GetUserTransactions(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserTransactions", reflect.TypeOf((*MockClientService)(nil).GetUserTransactions), varargs...)
+}
+
+// GetUserTransactionsContext mocks base method.
+func (m *MockClientService) GetUserTransactionsContext(ctx context.Context, params *user.GetUserTransactionsParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.GetUserTransactionsOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetUserTransactionsContext", varargs...)
+	ret0, _ := ret[0].(*user.GetUserTransactionsOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetUserTransactionsContext indicates an expected call of GetUserTransactionsContext.
+func (mr *MockClientServiceMockRecorder) GetUserTransactionsContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetUserTransactionsContext", reflect.TypeOf((*MockClientService)(nil).GetUserTransactionsContext), varargs...)
+}
+
 // ListFileLists mocks base method.
 func (m *MockClientService) ListFileLists(params *user.ListFileListsParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.ListFileListsOK, error) {
 	m.ctrl.T.Helper()
@@ -361,6 +721,206 @@ func (mr *MockClientServiceMockRecorder) ListFilesContext(ctx, params, authInfo 
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListFilesContext", reflect.TypeOf((*MockClientService)(nil).ListFilesContext), varargs...)
 }
 
+// ListUserInvoices mocks base method.
+func (m *MockClientService) ListUserInvoices(params *user.ListUserInvoicesParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.ListUserInvoicesOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListUserInvoices", varargs...)
+	ret0, _ := ret[0].(*user.ListUserInvoicesOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListUserInvoices indicates an expected call of ListUserInvoices.
+func (mr *MockClientServiceMockRecorder) ListUserInvoices(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListUserInvoices", reflect.TypeOf((*MockClientService)(nil).ListUserInvoices), varargs...)
+}
+
+// ListUserInvoicesContext mocks base method.
+func (m *MockClientService) ListUserInvoicesContext(ctx context.Context, params *user.ListUserInvoicesParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.ListUserInvoicesOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListUserInvoicesContext", varargs...)
+	ret0, _ := ret[0].(*user.ListUserInvoicesOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListUserInvoicesContext indicates an expected call of ListUserInvoicesContext.
+func (mr *MockClientServiceMockRecorder) ListUserInvoicesContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListUserInvoicesContext", reflect.TypeOf((*MockClientService)(nil).ListUserInvoicesContext), varargs...)
+}
+
+// ListUserSessions mocks base method.
+func (m *MockClientService) ListUserSessions(params *user.ListUserSessionsParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.ListUserSessionsOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListUserSessions", varargs...)
+	ret0, _ := ret[0].(*user.ListUserSessionsOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListUserSessions indicates an expected call of ListUserSessions.
+func (mr *MockClientServiceMockRecorder) ListUserSessions(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListUserSessions", reflect.TypeOf((*MockClientService)(nil).ListUserSessions), varargs...)
+}
+
+// ListUserSessionsContext mocks base method.
+func (m *MockClientService) ListUserSessionsContext(ctx context.Context, params *user.ListUserSessionsParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.ListUserSessionsOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListUserSessionsContext", varargs...)
+	ret0, _ := ret[0].(*user.ListUserSessionsOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListUserSessionsContext indicates an expected call of ListUserSessionsContext.
+func (mr *MockClientServiceMockRecorder) ListUserSessionsContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListUserSessionsContext", reflect.TypeOf((*MockClientService)(nil).ListUserSessionsContext), varargs...)
+}
+
+// Login mocks base method.
+func (m *MockClientService) Login(params *user.LoginParams, opts ...user.ClientOption) (*user.LoginCreated, *user.LoginAccepted, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "Login", varargs...)
+	ret0, _ := ret[0].(*user.LoginCreated)
+	ret1, _ := ret[1].(*user.LoginAccepted)
+	ret2, _ := ret[2].(error)
+	return ret0, ret1, ret2
+}
+
+// Login indicates an expected call of Login.
+func (mr *MockClientServiceMockRecorder) Login(params interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Login", reflect.TypeOf((*MockClientService)(nil).Login), varargs...)
+}
+
+// LoginContext mocks base method.
+func (m *MockClientService) LoginContext(ctx context.Context, params *user.LoginParams, opts ...user.ClientOption) (*user.LoginCreated, *user.LoginAccepted, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "LoginContext", varargs...)
+	ret0, _ := ret[0].(*user.LoginCreated)
+	ret1, _ := ret[1].(*user.LoginAccepted)
+	ret2, _ := ret[2].(error)
+	return ret0, ret1, ret2
+}
+
+// LoginContext indicates an expected call of LoginContext.
+func (mr *MockClientServiceMockRecorder) LoginContext(ctx, params interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "LoginContext", reflect.TypeOf((*MockClientService)(nil).LoginContext), varargs...)
+}
+
+// ManageUserTotp mocks base method.
+func (m *MockClientService) ManageUserTotp(params *user.ManageUserTotpParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.ManageUserTotpOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ManageUserTotp", varargs...)
+	ret0, _ := ret[0].(*user.ManageUserTotpOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ManageUserTotp indicates an expected call of ManageUserTotp.
+func (mr *MockClientServiceMockRecorder) ManageUserTotp(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ManageUserTotp", reflect.TypeOf((*MockClientService)(nil).ManageUserTotp), varargs...)
+}
+
+// ManageUserTotpContext mocks base method.
+func (m *MockClientService) ManageUserTotpContext(ctx context.Context, params *user.ManageUserTotpParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.ManageUserTotpOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ManageUserTotpContext", varargs...)
+	ret0, _ := ret[0].(*user.ManageUserTotpOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ManageUserTotpContext indicates an expected call of ManageUserTotpContext.
+func (mr *MockClientServiceMockRecorder) ManageUserTotpContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ManageUserTotpContext", reflect.TypeOf((*MockClientService)(nil).ManageUserTotpContext), varargs...)
+}
+
+// PayUserInvoice mocks base method.
+func (m *MockClientService) PayUserInvoice(params *user.PayUserInvoiceParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) error {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "PayUserInvoice", varargs...)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// PayUserInvoice indicates an expected call of PayUserInvoice.
+func (mr *MockClientServiceMockRecorder) PayUserInvoice(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PayUserInvoice", reflect.TypeOf((*MockClientService)(nil).PayUserInvoice), varargs...)
+}
+
+// PayUserInvoiceContext mocks base method.
+func (m *MockClientService) PayUserInvoiceContext(ctx context.Context, params *user.PayUserInvoiceParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) error {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "PayUserInvoiceContext", varargs...)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// PayUserInvoiceContext indicates an expected call of PayUserInvoiceContext.
+func (mr *MockClientServiceMockRecorder) PayUserInvoiceContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PayUserInvoiceContext", reflect.TypeOf((*MockClientService)(nil).PayUserInvoiceContext), varargs...)
+}
+
 // PutFile mocks base method.
 func (m *MockClientService) PutFile(params *file.PutFileParams, authInfo runtime.ClientAuthInfoWriter, opts ...file.ClientOption) (*file.PutFileCreated, error) {
 	m.ctrl.T.Helper()
@@ -411,6 +971,128 @@ func (m *MockClientService) SetTransport(transport runtime.ContextualTransport) 
 func (mr *MockClientServiceMockRecorder) SetTransport(transport interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetTransport", reflect.TypeOf((*MockClientService)(nil).SetTransport), transport)
+}
+
+// SetUserSessionCookie mocks base method.
+func (m *MockClientService) SetUserSessionCookie(params *user.SetUserSessionCookieParams, opts ...user.ClientOption) (*user.SetUserSessionCookieOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "SetUserSessionCookie", varargs...)
+	ret0, _ := ret[0].(*user.SetUserSessionCookieOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// SetUserSessionCookie indicates an expected call of SetUserSessionCookie.
+func (mr *MockClientServiceMockRecorder) SetUserSessionCookie(params interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetUserSessionCookie", reflect.TypeOf((*MockClientService)(nil).SetUserSessionCookie), varargs...)
+}
+
+// SetUserSessionCookieContext mocks base method.
+func (m *MockClientService) SetUserSessionCookieContext(ctx context.Context, params *user.SetUserSessionCookieParams, opts ...user.ClientOption) (*user.SetUserSessionCookieOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "SetUserSessionCookieContext", varargs...)
+	ret0, _ := ret[0].(*user.SetUserSessionCookieOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// SetUserSessionCookieContext indicates an expected call of SetUserSessionCookieContext.
+func (mr *MockClientServiceMockRecorder) SetUserSessionCookieContext(ctx, params interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetUserSessionCookieContext", reflect.TypeOf((*MockClientService)(nil).SetUserSessionCookieContext), varargs...)
+}
+
+// UpdateFileCustomization mocks base method.
+func (m *MockClientService) UpdateFileCustomization(params *user.UpdateFileCustomizationParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.UpdateFileCustomizationOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "UpdateFileCustomization", varargs...)
+	ret0, _ := ret[0].(*user.UpdateFileCustomizationOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// UpdateFileCustomization indicates an expected call of UpdateFileCustomization.
+func (mr *MockClientServiceMockRecorder) UpdateFileCustomization(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateFileCustomization", reflect.TypeOf((*MockClientService)(nil).UpdateFileCustomization), varargs...)
+}
+
+// UpdateFileCustomizationContext mocks base method.
+func (m *MockClientService) UpdateFileCustomizationContext(ctx context.Context, params *user.UpdateFileCustomizationParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.UpdateFileCustomizationOK, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "UpdateFileCustomizationContext", varargs...)
+	ret0, _ := ret[0].(*user.UpdateFileCustomizationOK)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// UpdateFileCustomizationContext indicates an expected call of UpdateFileCustomizationContext.
+func (mr *MockClientServiceMockRecorder) UpdateFileCustomizationContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateFileCustomizationContext", reflect.TypeOf((*MockClientService)(nil).UpdateFileCustomizationContext), varargs...)
+}
+
+// UpdateUser mocks base method.
+func (m *MockClientService) UpdateUser(params *user.UpdateUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.UpdateUserOK, *user.UpdateUserAccepted, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "UpdateUser", varargs...)
+	ret0, _ := ret[0].(*user.UpdateUserOK)
+	ret1, _ := ret[1].(*user.UpdateUserAccepted)
+	ret2, _ := ret[2].(error)
+	return ret0, ret1, ret2
+}
+
+// UpdateUser indicates an expected call of UpdateUser.
+func (mr *MockClientServiceMockRecorder) UpdateUser(params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateUser", reflect.TypeOf((*MockClientService)(nil).UpdateUser), varargs...)
+}
+
+// UpdateUserContext mocks base method.
+func (m *MockClientService) UpdateUserContext(ctx context.Context, params *user.UpdateUserParams, authInfo runtime.ClientAuthInfoWriter, opts ...user.ClientOption) (*user.UpdateUserOK, *user.UpdateUserAccepted, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, params, authInfo}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "UpdateUserContext", varargs...)
+	ret0, _ := ret[0].(*user.UpdateUserOK)
+	ret1, _ := ret[1].(*user.UpdateUserAccepted)
+	ret2, _ := ret[2].(error)
+	return ret0, ret1, ret2
+}
+
+// UpdateUserContext indicates an expected call of UpdateUserContext.
+func (mr *MockClientServiceMockRecorder) UpdateUserContext(ctx, params, authInfo interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, params, authInfo}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateUserContext", reflect.TypeOf((*MockClientService)(nil).UpdateUserContext), varargs...)
 }
 
 // UploadFile mocks base method.

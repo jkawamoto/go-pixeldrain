@@ -201,7 +201,7 @@ macOS、Linux、Windows 向けのビルド済みバイナリを [GitHub Releases
 
 `go-pixeldrain` は、[Pixeldrain REST API](https://pixeldrain.com/api) の Go クライアントライブラリも提供しています。
 
-API リファレンスと使用例は、[pkg.go.dev](https://pkg.go.dev/github.com/jkawamoto/go-pixeldrain) のパッケージドキュメントを参照してください。
+生成されたクライアントには、ファイルシステムとユーザー管理の API メソッドも含まれます。これらのメソッドは、CLI や MCP サーバーのコマンドとしては提供されていません。認証方法と現在の制約は [Go SDK ガイド](https://jkawamoto.github.io/go-pixeldrain/docs/sdk/)を、API リファレンスと使用例は [pkg.go.dev](https://pkg.go.dev/github.com/jkawamoto/go-pixeldrain) を参照してください。
 
 ## ライセンス
 

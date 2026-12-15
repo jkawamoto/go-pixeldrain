@@ -14,6 +14,8 @@ tags:
     description: File Methods
   - name: list
     description: List Methods
+  - name: filesystem
+    description: Filesystem Methods
   - name: user
     description: User Methods
 consumes:
@@ -338,6 +340,191 @@ paths:
           description: Error Response
           schema:
             $ref: "#/definitions/StandardError"
+  "/filesystem/{path}":
+    parameters:
+      - name: path
+        in: path
+        type: string
+        required: true
+        description: Bucket (me or a shared ID) and node path. Encode special characters in each path component.
+    get:
+      tags: [filesystem]
+      operationId: getFilesystemNode
+      summary: Read a file or directory.
+      description: A file returns its contents; a directory returns node information. Query parameters select additional operations. Shared paths can be read without authentication if permissions allow.
+      security: []
+      produces: [application/json, application/octet-stream, image/png, text/html]
+      parameters:
+        - {name: attach, in: query, type: boolean, description: Return an attachment.}
+        - {name: stat, in: query, type: boolean, description: Return node information.}
+        - {name: thumbnail, in: query, type: boolean, description: Return a PNG thumbnail.}
+        - {name: width, in: query, type: integer, minimum: 16, maximum: 256, multipleOf: 16}
+        - {name: height, in: query, type: integer, minimum: 16, maximum: 256, multipleOf: 16}
+        - {name: bulk_download, in: query, type: boolean, description: Download the directory as a ZIP archive.}
+        - {name: search, in: query, type: string, minLength: 2, maxLength: 100}
+        - {name: limit, in: query, type: integer, minimum: 1, maximum: 1000, default: 10}
+        - {name: torrent_info, in: query, type: boolean}
+        - {name: zip_info, in: query, type: boolean}
+        - {name: zip_file, in: query, type: string, description: Path inside the archive.}
+        - {name: render_markdown, in: query, type: boolean}
+        - {name: download_stats, in: query, type: boolean}
+        - {name: timeseries, in: query, type: boolean}
+        - {name: change_log, in: query, type: boolean}
+        - {name: start, in: query, type: string, format: date-time}
+        - {name: end, in: query, type: string, format: date-time}
+        - {name: interval, in: query, type: integer, minimum: 1, maximum: 1440}
+        - {name: Range, in: header, type: string}
+      responses:
+        200: {description: File contents or the requested node information.}
+        206: {description: Partial file contents.}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+    put:
+      tags: [filesystem]
+      operationId: putFilesystemFile
+      summary: Write a file, overwriting any existing file at the path.
+      description: Node properties from the update action can also be supplied as query parameters.
+      security: []
+      consumes: [application/octet-stream]
+      parameters:
+        - {name: file, in: body, required: true, schema: {type: string, format: binary}}
+        - {name: make_parents, in: query, type: boolean, default: false}
+        - {name: mode, in: query, type: string, default: "644", description: Octal Unix file mode.}
+      responses:
+        200: {description: The new file node., schema: {$ref: "#/definitions/FilesystemNode"}}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+    post:
+      tags: [filesystem]
+      operationId: modifyFilesystemNode
+      summary: Create, move, update, or import filesystem nodes.
+      description: The update action also accepts metadata, sharing permissions, custom domain and branding parameters; see the official API documentation.
+      security: []
+      consumes: [application/x-www-form-urlencoded, multipart/form-data]
+      parameters:
+        - {name: action, in: formData, type: string, required: true, enum: [mkdir, mkdirall, rename, update, import]}
+        - {name: mode, in: formData, type: string, description: Octal Unix mode.}
+        - {name: target, in: formData, type: string, description: Rename target including bucket.}
+        - {name: make_parents, in: formData, type: boolean}
+        - {name: files, in: formData, type: string, description: JSON array of file IDs to import.}
+        - {name: created, in: formData, type: string, format: date-time}
+        - {name: modified, in: formData, type: string, format: date-time}
+        - {name: shared, in: formData, type: boolean}
+        - {name: logging_enabled, in: formData, type: boolean}
+        - {name: link_permissions, in: formData, type: string, description: JSON permissions object.}
+        - {name: user_permissions, in: formData, type: string, description: JSON map of user permissions.}
+        - {name: password_permissions, in: formData, type: string, description: JSON map of password permissions.}
+        - {name: custom_domain_name, in: formData, type: string}
+        - {name: custom_domain_cert, in: formData, type: string}
+        - {name: custom_domain_key, in: formData, type: string}
+        - {name: branding_enabled, in: formData, type: boolean}
+        - {name: brand_input_color, in: formData, type: string}
+        - {name: brand_highlight_color, in: formData, type: string}
+        - {name: brand_danger_color, in: formData, type: string}
+        - {name: brand_background_color, in: formData, type: string}
+        - {name: brand_body_color, in: formData, type: string}
+        - {name: brand_card_color, in: formData, type: string}
+        - {name: brand_header_image, in: formData, type: string}
+        - {name: brand_background_image, in: formData, type: string}
+        - {name: brand_header_link, in: formData, type: string}
+      responses:
+        200: {description: Updated or renamed node., schema: {$ref: "#/definitions/FilesystemNode"}}
+        201: {description: Directory created or files imported.}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+    delete:
+      tags: [filesystem]
+      operationId: deleteFilesystemNode
+      summary: Delete a file or directory.
+      security: []
+      parameters:
+        - {name: recursive, in: query, type: boolean, description: Also delete directory contents.}
+      responses:
+        200: {description: Node deleted.}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+  "/user/login":
+    post:
+      tags: [user]
+      operationId: login
+      summary: Log in and create a session, or request an email login link.
+      security: []
+      consumes: [application/x-www-form-urlencoded]
+      parameters:
+        - {name: username, in: formData, type: string, required: true, description: Username or email address.}
+        - {name: password, in: formData, type: string, format: password}
+        - {name: totp, in: formData, type: string}
+        - {name: app_name, in: formData, type: string}
+        - {name: redirect, in: formData, type: string}
+        - {name: link_login_user_id, in: formData, type: string, format: uuid}
+        - {name: link_login_id, in: formData, type: string, format: uuid}
+      responses:
+        201: {description: Session created., schema: {$ref: "#/definitions/UserSession"}}
+        202: {description: Login link sent.}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+  "/user":
+    get:
+      tags: [user]
+      operationId: getUser
+      summary: Get the authenticated account.
+      responses:
+        200: {description: Account information., schema: {type: object}}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+    put:
+      tags: [user]
+      operationId: updateUser
+      summary: Update account settings.
+      consumes: [application/x-www-form-urlencoded]
+      parameters:
+        - {name: username, in: formData, type: string}
+        - {name: email, in: formData, type: string}
+        - {name: password_new, in: formData, type: string, format: password}
+        - {name: subscription, in: formData, type: string, enum: [prepaid, prepaid_lite]}
+        - {name: hotlinking_enabled, in: formData, type: boolean}
+        - {name: transfer_cap, in: formData, type: integer, format: int64}
+        - {name: skip_file_viewer, in: formData, type: boolean}
+        - {name: embed_domains, in: formData, type: string}
+        - {name: affiliate_user_name, in: formData, type: string}
+        - {name: checkout_country, in: formData, type: string}
+        - {name: checkout_name, in: formData, type: string}
+        - {name: checkout_provider, in: formData, type: string}
+      responses:
+        200: {description: Account updated.}
+        202: {description: Email verification link sent.}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+    delete:
+      tags: [user]
+      operationId: deleteUser
+      summary: Schedule the account for deletion.
+      description: Requires a website login session. Logging in within seven days cancels deletion.
+      responses:
+        200: {description: Account scheduled for deletion.}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+  "/user/email":
+    delete:
+      tags: [user]
+      operationId: deleteUserEmail
+      summary: Remove an email address from the account.
+      consumes: [application/x-www-form-urlencoded]
+      parameters:
+        - {name: email, in: formData, type: string, required: true}
+      responses:
+        200: {description: Email address removed.}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
   "/user/files":
     get:
       tags:
@@ -380,7 +567,217 @@ paths:
           description: Error Response
           schema:
             $ref: "#/definitions/StandardError"
+  "/user/time_series/{statistic}":
+    get:
+      tags: [user]
+      operationId: getUserTimeSeries
+      summary: Get historical account usage statistics.
+      parameters:
+        - {name: statistic, in: path, type: string, required: true, enum: [bandwidth, transfer_paid, views, downloads]}
+        - {name: start, in: query, type: string, format: date-time, required: true}
+        - {name: end, in: query, type: string, format: date-time, required: true}
+        - {name: interval, in: query, type: integer, minimum: 1, maximum: 1440, required: true, description: Interval in minutes.}
+      responses:
+        200:
+          description: Usage statistics.
+          schema:
+            type: object
+            properties:
+              timestamps: {type: array, items: {type: string, format: date-time}}
+              amounts: {type: array, items: {type: integer, format: int64}}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+  "/user/activity/{month}":
+    get:
+      tags: [user]
+      operationId: getUserActivity
+      summary: Get the account activity log for a month.
+      parameters:
+        - {name: month, in: path, type: string, required: true, description: "Month in YYYY-MM format."}
+      responses:
+        200: {description: Activity entries., schema: {type: array, items: {type: object}}}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+  "/user/transactions/{month}":
+    get:
+      tags: [user]
+      operationId: getUserTransactions
+      summary: Get prepaid transactions for a month.
+      description: Monetary amounts are in micro euros.
+      parameters:
+        - {name: month, in: path, type: string, required: true, description: "Month in YYYY-MM format."}
+      responses:
+        200: {description: Transaction entries., schema: {type: array, items: {type: object}}}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+  "/user/invoice":
+    get:
+      tags: [user]
+      operationId: listUserInvoices
+      summary: List account invoices.
+      responses:
+        200: {description: Invoices; amounts are in micro euros., schema: {type: array, items: {type: object}}}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+    post:
+      tags: [user]
+      operationId: createUserInvoice
+      summary: Create an invoice to add credit.
+      consumes: [application/x-www-form-urlencoded]
+      parameters:
+        - {name: amount, in: formData, type: integer, format: int64, minimum: 10000000, maximum: 1000000000000, required: true, description: Amount in micro euros.}
+        - {name: network, in: formData, type: string, required: true, enum: [mollie, paypal, bancontact, eps, ideal, p24, trustly, btc, btc_lightning, doge, xmr, ltc]}
+        - {name: country, in: formData, type: string, required: true}
+        - {name: name, in: formData, type: string, description: Required for ideal and p24.}
+      responses:
+        200:
+          description: Invoice and checkout URL.
+          schema:
+            type: object
+            properties:
+              invoice_id: {type: string}
+              checkout_url: {type: string}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+  "/user/pay_invoice/{id}":
+    get:
+      tags: [user]
+      operationId: payUserInvoice
+      summary: Redirect to an invoice checkout page.
+      parameters:
+        - {name: id, in: path, type: string, required: true}
+      responses:
+        302:
+          description: Redirect to checkout or back to the website.
+          headers:
+            Location: {type: string}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+  "/user/file_customization":
+    put:
+      tags: [user]
+      operationId: updateFileCustomization
+      summary: Configure the account's file viewer appearance.
+      consumes: [application/x-www-form-urlencoded]
+      parameters:
+        - {name: theme, in: formData, type: string}
+        - {name: header_image, in: formData, type: string}
+        - {name: header_link, in: formData, type: string}
+        - {name: background_image, in: formData, type: string}
+        - {name: footer_image, in: formData, type: string}
+        - {name: footer_link, in: formData, type: string}
+        - {name: affiliate_prompt, in: formData, type: string}
+        - {name: disable_download_button, in: formData, type: boolean}
+        - {name: disable_share_button, in: formData, type: boolean}
+      responses:
+        200: {description: Customization updated.}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+  "/user/session":
+    get:
+      tags: [user]
+      operationId: listUserSessions
+      summary: List active sessions; requires a website login session.
+      responses:
+        200: {description: Sessions., schema: {type: array, items: {$ref: "#/definitions/UserSession"}}}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+    post:
+      tags: [user]
+      operationId: createUserSession
+      summary: Create an API key; requires a website login session.
+      consumes: [application/x-www-form-urlencoded]
+      parameters:
+        - {name: app_name, in: formData, type: string}
+      responses:
+        201: {description: Session created., schema: {$ref: "#/definitions/UserSession"}}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+    delete:
+      tags: [user]
+      operationId: deleteUserSession
+      summary: Invalidate the current session.
+      description: If the response value is not ok, the session is still usable.
+      responses:
+        200: {description: Logout result.}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+  "/user/session/set_cookie":
+    get:
+      tags: [user]
+      operationId: setUserSessionCookie
+      summary: Save an API key as a browser cookie.
+      description: The request must come from the IP address that created the key.
+      security: []
+      parameters:
+        - {name: api_key, in: query, type: string, required: true}
+      responses:
+        200:
+          description: Cookie set.
+          headers:
+            Set-Cookie: {type: string}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
+  "/user/totp":
+    post:
+      tags: [user]
+      operationId: manageUserTotp
+      summary: Generate, verify, or delete two-factor authentication.
+      description: Requires a website login session.
+      consumes: [application/x-www-form-urlencoded]
+      parameters:
+        - {name: action, in: formData, type: string, required: true, enum: [generate, verify, delete]}
+        - {name: secret, in: formData, type: string, description: Required for verify.}
+        - {name: otp, in: formData, type: string, description: Required for verify.}
+      responses:
+        200: {description: "Generated secret and URI, or operation result.", schema: {type: object}}
+        default:
+          description: Error response
+          schema: {$ref: "#/definitions/StandardError"}
 definitions:
+  FilesystemNode:
+    type: object
+    description: Filesystem node; available fields depend on node type and permissions.
+    properties:
+      type: {type: string, enum: [file, dir]}
+      path: {type: string}
+      name: {type: string}
+      created: {type: string, format: date-time}
+      modified: {type: string, format: date-time}
+      mode_string: {type: string}
+      mode_octal: {type: string}
+      created_by: {type: string}
+      file_size: {type: integer, format: int64}
+      file_type: {type: string}
+      sha256_sum: {type: string}
+      id: {type: string}
+      abuse_type: {type: string}
+      abuse_report_time: {type: string, format: date-time}
+      properties: {type: object, additionalProperties: {type: string}}
+      link_permissions: {type: object}
+      user_permissions: {type: object}
+      password_permissions: {type: object}
+  UserSession:
+    type: object
+    properties:
+      auth_key: {type: string}
+      creation_ip_address: {type: string}
+      user_agent: {type: string}
+      app_name: {type: string}
+      creation_time: {type: string, format: date-time}
+      last_used_time: {type: string, format: date-time}
+      valid_domains: {type: array, items: {type: string}}
   FileInfo:
     required:
       - id
