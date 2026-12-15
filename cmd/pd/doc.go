@@ -53,7 +53,7 @@
 // A recipient file specified with --recipient-file flag contains one or more recipients, one per line.
 // Empty line sand lines starting with "#" are ignored as comments.
 //
-// If a downloading file has extension .age and an identity file is specified with --identity flag to download command,
+// If a downloading file has extension .age and an identity is specified with --identity or PD_IDENTITY,
 // the file will be decrypted.
 //
 // An identity contains one or more secret keys ("AGE-SECRET-KEY-1..."), one per line, or an SSH key.

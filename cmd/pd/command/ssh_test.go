@@ -13,15 +13,40 @@ import (
 	"crypto/ed25519"
 	"crypto/rand"
 	"encoding/pem"
+	"flag"
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"filippo.io/age"
 	"github.com/urfave/cli/v2"
 	"golang.org/x/crypto/ssh"
 )
+
+func TestDownloadIdentityStdin(t *testing.T) {
+	id, err := age.GenerateHybridIdentity()
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PD_IDENTITY", "invalid")
+	flags := flag.NewFlagSet("download", flag.ContinueOnError)
+	flags.String(FlagIdentity, "", "")
+	if err := flags.Parse([]string{"--identity", "-", "invalid-url"}); err != nil {
+		t.Fatal(err)
+	}
+	app := cli.NewApp()
+	app.Reader = strings.NewReader(id.String())
+	err = CmdDownload(cli.NewContext(app, flags, nil))
+	if err == nil || err.Error() == "invalid PD_IDENTITY" {
+		t.Fatalf("expected URL error after reading stdin identity, got %v", err)
+	}
+	identities, err := parseIdentityReader(&cli.Context{}, strings.NewReader(id.String()))
+	if err != nil || len(identities) != 1 {
+		t.Fatalf("stdin identity: %v, %v", identities, err)
+	}
+}
 
 func TestSSHKeyFiles(t *testing.T) {
 	pub, private, err := ed25519.GenerateKey(rand.Reader)

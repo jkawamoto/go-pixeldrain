@@ -140,11 +140,23 @@ func CmdDownload(c *cli.Context) error {
 
 	var identities []age.Identity
 	if name := c.String(FlagIdentity); name != "" {
-		res, err := parseIdentityFile(c, name)
+		var res []age.Identity
+		var err error
+		if name == "-" {
+			res, err = parseIdentityReader(c, c.App.Reader)
+		} else {
+			res, err = parseIdentityFile(c, name)
+		}
 		if err != nil {
 			return cli.Exit(err, status.InvalidArgument)
 		}
 		identities = res
+	} else if value := os.Getenv("PD_IDENTITY"); value != "" {
+		var err error
+		identities, err = parseIdentity(c, []byte(value))
+		if err != nil {
+			return cli.Exit("invalid PD_IDENTITY", status.InvalidArgument)
+		}
 	}
 
 	dir := c.String(FlagDirectory)
@@ -230,13 +242,21 @@ func parseIdentityFile(c *cli.Context, name string) (_ []age.Identity, err error
 	defer func() {
 		err = errors.Join(err, f.Close())
 	}()
-	data, err := io.ReadAll(io.LimitReader(f, 1<<24+1))
+	return parseIdentityReader(c, f)
+}
+
+func parseIdentityReader(c *cli.Context, r io.Reader) ([]age.Identity, error) {
+	data, err := io.ReadAll(io.LimitReader(r, 1<<24+1))
 	if err != nil {
 		return nil, err
 	}
 	if len(data) > 1<<24 {
 		return nil, errors.New("identities file is too long")
 	}
+	return parseIdentity(c, data)
+}
+
+func parseIdentity(c *cli.Context, data []byte) ([]age.Identity, error) {
 	if !bytes.HasPrefix(data, []byte("-----BEGIN ")) {
 		return age.ParseIdentities(bytes.NewReader(data))
 	}

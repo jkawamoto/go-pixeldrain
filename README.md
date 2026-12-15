@@ -152,6 +152,9 @@ _(Uploaded files will automatically have the `.age` extension)._
 
 To decrypt upon download, provide your private key with `--identity`:
 
+Alternatively, set `PD_IDENTITY` to the contents of an age identity or SSH private key. `--identity` takes precedence. Environment variables may be visible to other processes.
+Use `--identity -` to read the identity from standard input; passphrase-protected SSH keys require an interactive terminal.
+
 ```shell
 pd download --identity ~/.ssh/id_ed25519 https://pixeldrain.com/u/xxxxxx
 ```
