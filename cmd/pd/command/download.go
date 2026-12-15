@@ -17,6 +17,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"filippo.io/age"
@@ -24,7 +25,7 @@ import (
 	"github.com/AlecAivazis/survey/v2"
 	"github.com/AlecAivazis/survey/v2/terminal"
 	"github.com/cheggaaa/pb/v3"
-	"github.com/go-openapi/swag"
+	"github.com/go-openapi/swag/conv"
 	"github.com/urfave/cli/v2"
 	"golang.org/x/crypto/ssh"
 
@@ -42,8 +43,9 @@ func getID(url string) string {
 }
 
 func downloadURL(ctx *cli.Context, url string) (*models.FileInfo, error) {
-	res, err := pixeldrain.Default.File.GetFileInfo(
-		file.NewGetFileInfoParamsWithContext(ctx.Context).WithID(getID(url)),
+	res, err := pixeldrain.Default.File.GetFileInfoContext(
+		ctx.Context,
+		file.NewGetFileInfoParams().WithID(getID(url)),
 		auth.Extract(ctx.Context),
 	)
 	if err != nil {
@@ -77,8 +79,8 @@ func download(ctx *cli.Context, info *models.FileInfo, dir, filename string, ide
 		if stat, err := os.Stat(filePath); err == nil {
 			if stat.Size() == info.Size {
 				// File already complete, skip
-				fmt.Fprintf(ctx.App.ErrWriter, "%s (skipped)\n", name)
-				return nil
+				_, err = fmt.Fprintf(ctx.App.ErrWriter, "%s (skipped)\n", name)
+				return err
 			} else if stat.Size() < info.Size && !encrypted {
 				// Resume from current position
 				resumeFrom = stat.Size()
@@ -111,7 +113,7 @@ func download(ctx *cli.Context, info *models.FileInfo, dir, filename string, ide
 	defer bar.Finish()
 
 	// Prepare download parameters
-	params := file.NewDownloadFileParamsWithContext(ctx.Context).WithID(swag.StringValue(info.ID))
+	params := file.NewDownloadFileParams().WithID(conv.Value(info.ID))
 
 	// Set Range header if resuming
 	if resumeFrom > 0 {
@@ -119,7 +121,8 @@ func download(ctx *cli.Context, info *models.FileInfo, dir, filename string, ide
 		params = params.WithRange(&rangeHeader)
 	}
 
-	_, _, err = pixeldrain.Default.File.DownloadFile(
+	_, _, err = pixeldrain.Default.File.DownloadFileContext(
+		ctx.Context,
 		params,
 		auth.Extract(ctx.Context),
 		bar.NewProxyWriter(w),
@@ -165,8 +168,9 @@ func CmdDownload(c *cli.Context) error {
 			continue
 		}
 
-		res, err := pixeldrain.Default.List.GetFileList(
-			list.NewGetFileListParamsWithContext(c.Context).WithID(getID(url)),
+		res, err := pixeldrain.Default.List.GetFileListContext(
+			c.Context,
+			list.NewGetFileListParams().WithID(getID(url)),
 			auth.Extract(c.Context),
 		)
 		if err != nil {
@@ -200,7 +204,7 @@ func CmdDownload(c *cli.Context) error {
 			return cli.Exit(err, status.IOError)
 		}
 		for _, f := range res.Payload.Files {
-			if contains(names, f.Name) {
+			if slices.Contains(names, f.Name) {
 				files = append(files, f)
 			}
 		}
@@ -218,21 +222,14 @@ func CmdDownload(c *cli.Context) error {
 	return nil
 }
 
-func contains(ar []string, v string) bool {
-	for _, s := range ar {
-		if v == s {
-			return true
-		}
-	}
-	return false
-}
-
-func parseIdentityFile(c *cli.Context, name string) ([]age.Identity, error) {
+func parseIdentityFile(c *cli.Context, name string) (_ []age.Identity, err error) {
 	f, err := os.Open(name)
 	if err != nil {
 		return nil, err
 	}
-	defer f.Close()
+	defer func() {
+		err = errors.Join(err, f.Close())
+	}()
 	data, err := io.ReadAll(io.LimitReader(f, 1<<24+1))
 	if err != nil {
 		return nil, err
@@ -244,8 +241,7 @@ func parseIdentityFile(c *cli.Context, name string) ([]age.Identity, error) {
 		return age.ParseIdentities(bytes.NewReader(data))
 	}
 	identity, err := agessh.ParseIdentity(data)
-	var missing *ssh.PassphraseMissingError
-	if errors.As(err, &missing) {
+	if _, ok := errors.AsType[*ssh.PassphraseMissingError](err); ok {
 		r, rok := c.App.Reader.(terminal.FileReader)
 		w, wok := c.App.Writer.(terminal.FileWriter)
 		if !rok || !wok {

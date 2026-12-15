@@ -1,3 +1,11 @@
+// mcp_test.go
+//
+// Copyright (c) 2018-2026 Junpei Kawamoto
+//
+// This software is released under the MIT License.
+//
+// http://opensource.org/licenses/mit-license.php
+
 package command
 
 import (
@@ -17,7 +25,6 @@ import (
 
 	"filippo.io/age"
 	"github.com/go-openapi/runtime"
-	"github.com/go-openapi/swag"
 	"github.com/golang/mock/gomock"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/urfave/cli/v2"
@@ -66,7 +73,7 @@ func TestMCPToolSchemas(t *testing.T) {
 
 func TestMCPRecipientTools(t *testing.T) {
 	dir := t.TempDir()
-	identity, err := age.GenerateX25519Identity()
+	identity, err := age.GenerateHybridIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -108,7 +115,7 @@ func TestMCPRecipientTools(t *testing.T) {
 			if string(data) != "secret" {
 				t.Errorf("plaintext = %q", data)
 			}
-			return &file.PutFileCreated{Payload: &models.SuccessResponse{ID: swag.String("id")}}, err
+			return &file.PutFileCreated{Payload: &models.SuccessResponse{ID: new("id")}}, err
 		})
 	result, err = client.CallTool(ctx, &mcp.CallToolParams{Name: "upload_text", Arguments: map[string]any{"text": "secret", "recipients": []string{"age:alice.pub"}}})
 	if err != nil || result.IsError {
@@ -121,7 +128,7 @@ func TestMCPRecipientTools(t *testing.T) {
 }
 
 func TestMCPConfiguredIdentity(t *testing.T) {
-	identity, err := age.GenerateX25519Identity()
+	identity, err := age.GenerateHybridIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -163,7 +170,7 @@ func TestMCPConfiguredIdentity(t *testing.T) {
 	m := mock.NewMockClientService(gomock.NewController(t))
 	RegisterMock(t, m)
 	for _, tc := range []struct{ name, content string }{{"secret.age", encrypted.String()}, {"plain.txt", "plain"}} {
-		m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).Return(&file.GetFileInfoOK{Payload: &models.FileInfo{ID: swag.String("id"), Name: tc.name}}, nil)
+		m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).Return(&file.GetFileInfoOK{Payload: &models.FileInfo{ID: new("id"), Name: tc.name}}, nil)
 		m.EXPECT().DownloadFile(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(
 			func(_ *file.DownloadFileParams, _ runtime.ClientAuthInfoWriter, out io.Writer, _ ...file.ClientOption) (*file.DownloadFileOK, *file.DownloadFilePartialContent, error) {
 				_, err := io.WriteString(out, tc.content)
@@ -192,7 +199,7 @@ func TestMCPConfiguredIdentity(t *testing.T) {
 
 func TestMCPRecipients(t *testing.T) {
 	ageDir, sshDir := t.TempDir(), t.TempDir()
-	identity, err := age.GenerateX25519Identity()
+	identity, err := age.GenerateHybridIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -240,11 +247,11 @@ func TestMCPRecipients(t *testing.T) {
 }
 
 func TestMCPEncryptedTransfer(t *testing.T) {
-	identity, err := age.GenerateX25519Identity()
+	identity, err := age.GenerateHybridIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}
-	wrong, err := age.GenerateX25519Identity()
+	wrong, err := age.GenerateHybridIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -258,12 +265,12 @@ func TestMCPEncryptedTransfer(t *testing.T) {
 			}
 			var err error
 			ciphertext, err = io.ReadAll(params.File)
-			return &file.PutFileCreated{Payload: &models.SuccessResponse{ID: swag.String("id")}}, err
+			return &file.PutFileCreated{Payload: &models.SuccessResponse{ID: new("id")}}, err
 		})
 	if _, err := uploadMCP(context.Background(), "secret.txt", strings.NewReader("secret"), []age.Recipient{identity.Recipient()}, nil); err != nil {
 		t.Fatal(err)
 	}
-	m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).Return(&file.GetFileInfoOK{Payload: &models.FileInfo{ID: swag.String("id"), Name: "secret.txt.age"}}, nil).Times(3)
+	m.EXPECT().GetFileInfo(gomock.Any(), gomock.Any()).Return(&file.GetFileInfoOK{Payload: &models.FileInfo{ID: new("id"), Name: "secret.txt.age"}}, nil).Times(3)
 	m.EXPECT().DownloadFile(gomock.Any(), gomock.Any(), gomock.Any()).DoAndReturn(
 		func(_ *file.DownloadFileParams, _ runtime.ClientAuthInfoWriter, w io.Writer, _ ...file.ClientOption) (*file.DownloadFileOK, *file.DownloadFilePartialContent, error) {
 			_, err := w.Write(ciphertext)

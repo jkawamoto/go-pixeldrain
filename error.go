@@ -1,6 +1,6 @@
 // error.go
 //
-// Copyright (c) 2018-2025 Junpei Kawamoto
+// Copyright (c) 2018-2026 Junpei Kawamoto
 //
 // This software is released under the MIT License.
 //
@@ -9,7 +9,7 @@
 package pixeldrain
 
 import (
-	"github.com/go-openapi/swag"
+	"github.com/go-openapi/swag/conv"
 
 	"github.com/jkawamoto/go-pixeldrain/models"
 )
@@ -29,7 +29,7 @@ func (e Error) Error() string {
 	if p, ok := e.error.(interface {
 		GetPayload() *models.StandardError
 	}); ok {
-		return swag.StringValue(p.GetPayload().Message)
+		return conv.Value(p.GetPayload().Message)
 	}
 	return e.error.Error()
 }

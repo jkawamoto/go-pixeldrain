@@ -22,7 +22,7 @@ import (
 
 	"filippo.io/age"
 	"github.com/go-openapi/runtime"
-	"github.com/go-openapi/swag"
+	"github.com/go-openapi/swag/conv"
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/urfave/cli/v2"
 
@@ -170,16 +170,17 @@ func newMCPServer(c *cli.Context) (*mcp.Server, error) {
 		}
 		items := make([]*models.ListItem, len(ids))
 		for i, id := range ids {
-			items[i] = &models.ListItem{ID: swag.String(id)}
+			items[i] = &models.ListItem{ID: new(id)}
 		}
-		res, err := pixeldrain.Default.List.CreateFileList(
-			list.NewCreateFileListParamsWithContext(ctx).WithList(&models.CreateFileListRequest{Files: items}),
+		res, err := pixeldrain.Default.List.CreateFileListContext(
+			ctx,
+			list.NewCreateFileListParams().WithList(&models.CreateFileListRequest{Files: items}),
 			auth.Extract(c.Context),
 		)
 		if err != nil {
 			return nil, mcpURLResult{}, pixeldrain.NewError(err)
 		}
-		return nil, mcpURLResult{URL: pixeldrain.ListURL(swag.StringValue(res.Payload.ID))}, nil
+		return nil, mcpURLResult{URL: pixeldrain.ListURL(conv.Value(res.Payload.ID))}, nil
 	})
 
 	return server, nil
@@ -205,13 +206,15 @@ func logMCPCalls(logger *slog.Logger) mcp.Middleware {
 	}
 }
 
-func uploadMCP(ctx context.Context, name string, r io.Reader, recipients []age.Recipient, authInfo runtime.ClientAuthInfoWriter) (string, error) {
+func uploadMCP(ctx context.Context, name string, r io.Reader, recipients []age.Recipient, authInfo runtime.ClientAuthInfoWriter) (_ string, err error) {
 	reader := io.NopCloser(r)
 	if len(recipients) > 0 {
 		reader = Encrypt(reader, recipients)
 		name += AgeExt
 	}
-	defer reader.Close()
+	defer func() {
+		err = errors.Join(err, reader.Close())
+	}()
 	res, err := pixeldrain.Default.File.PutFileContext(
 		ctx,
 		file.NewPutFileParams().WithName(name).WithFile(reader),
@@ -220,15 +223,16 @@ func uploadMCP(ctx context.Context, name string, r io.Reader, recipients []age.R
 	if err != nil {
 		return "", pixeldrain.NewError(err)
 	}
-	return swag.StringValue(res.Payload.ID), nil
+	return conv.Value(res.Payload.ID), nil
 }
 
-func downloadMCP(ctx context.Context, url, path string, identities []age.Identity, authInfo runtime.ClientAuthInfoWriter) (string, error) {
+func downloadMCP(ctx context.Context, url, path string, identities []age.Identity, authInfo runtime.ClientAuthInfoWriter) (_ string, err error) {
 	if url == "" {
 		return "", errors.New("url is required")
 	}
-	res, err := pixeldrain.Default.File.GetFileInfo(
-		file.NewGetFileInfoParamsWithContext(ctx).WithID(getID(url)), authInfo)
+	res, err := pixeldrain.Default.File.GetFileInfoContext(
+		ctx,
+		file.NewGetFileInfoParams().WithID(getID(url)), authInfo)
 	if err != nil {
 		return "", pixeldrain.NewError(err)
 	}
@@ -253,13 +257,16 @@ func downloadMCP(ctx context.Context, url, path string, identities []age.Identit
 	if err != nil {
 		return "", err
 	}
-	defer os.Remove(w.Name())
+	defer func() {
+		err = errors.Join(err, os.Remove(w.Name()))
+	}()
 	var out io.WriteCloser = w
 	if len(identities) > 0 {
 		out = Decrypt(w, identities)
 	}
-	_, _, err = pixeldrain.Default.File.DownloadFile(
-		file.NewDownloadFileParamsWithContext(ctx).WithID(swag.StringValue(res.Payload.ID)),
+	_, _, err = pixeldrain.Default.File.DownloadFileContext(
+		ctx,
+		file.NewDownloadFileParams().WithID(conv.Value(res.Payload.ID)),
 		authInfo, out)
 	closeErr := out.Close()
 	if err != nil {

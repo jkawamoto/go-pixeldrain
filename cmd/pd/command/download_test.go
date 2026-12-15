@@ -22,7 +22,6 @@ import (
 	"filippo.io/age"
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/runtime/client"
-	"github.com/go-openapi/swag"
 	"github.com/golang/mock/gomock"
 	"github.com/urfave/cli/v2"
 
@@ -67,7 +66,7 @@ type DownloadFileFunc = func(
 
 func TestCmdDownload(t *testing.T) {
 	apiKey := "test-key"
-	identity, err := age.GenerateX25519Identity()
+	identity, err := age.GenerateHybridIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -91,7 +90,7 @@ func TestCmdDownload(t *testing.T) {
 			}
 			return &file.GetFileInfoOK{
 				Payload: &models.FileInfo{
-					ID:   swag.String(params.ID),
+					ID:   new(params.ID),
 					Name: params.ID + ext,
 					Size: info.Size(),
 				},
@@ -242,11 +241,11 @@ func TestCmdDownload(t *testing.T) {
 							Payload: &models.GetFileListResponse{
 								Files: []*models.FileInfo{
 									{
-										ID:   swag.String("doc.go"),
+										ID:   new("doc.go"),
 										Name: "doc.go.download",
 									},
 									{
-										ID:   swag.String("download.go"),
+										ID:   new("download.go"),
 										Name: "download.go.download",
 									},
 								},

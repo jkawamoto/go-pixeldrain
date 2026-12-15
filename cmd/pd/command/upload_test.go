@@ -22,7 +22,7 @@ import (
 	"filippo.io/age"
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/runtime/client"
-	"github.com/go-openapi/swag"
+	"github.com/go-openapi/swag/conv"
 	"github.com/golang/mock/gomock"
 	"github.com/urfave/cli/v2"
 
@@ -38,7 +38,7 @@ import (
 
 func TestUpload(t *testing.T) {
 	apiKey := "test-key"
-	identity, err := age.GenerateX25519Identity()
+	identity, err := age.GenerateHybridIdentity()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -92,8 +92,8 @@ func TestUpload(t *testing.T) {
 						}
 						return &file.PutFileCreated{
 							Payload: &models.SuccessResponse{
-								ID:      swag.String("123"),
-								Success: swag.Bool(true),
+								ID:      new("123"),
+								Success: new(true),
 							},
 						}, nil
 					})
@@ -136,8 +136,8 @@ func TestUpload(t *testing.T) {
 						}
 						return &file.PutFileCreated{
 							Payload: &models.SuccessResponse{
-								ID:      swag.String("123"),
-								Success: swag.Bool(true),
+								ID:      new("123"),
+								Success: new(true),
 							},
 						}, nil
 					})
@@ -177,8 +177,8 @@ func TestUpload(t *testing.T) {
 						}
 						return &file.PutFileCreated{
 							Payload: &models.SuccessResponse{
-								ID:      swag.String("123"),
-								Success: swag.Bool(true),
+								ID:      new("123"),
+								Success: new(true),
 							},
 						}, nil
 					})
@@ -220,7 +220,7 @@ func TestUpload(t *testing.T) {
 						return &file.PutFileCreated{
 							Payload: &models.SuccessResponse{
 								ID:      &params.Name,
-								Success: swag.Bool(true),
+								Success: new(true),
 							},
 						}, nil
 					}).Times(2)
@@ -236,20 +236,20 @@ func TestUpload(t *testing.T) {
 						if len(params.List.Files) != 2 {
 							t.Fatalf("expect %v, got %v", 2, len(params.List.Files))
 						}
-						if id := swag.StringValue(params.List.Files[0].ID); id != "doc.go" {
+						if id := conv.Value(params.List.Files[0].ID); id != "doc.go" {
 							t.Errorf("expect %v, got %v", "doc.go", id)
 						}
-						if id := swag.StringValue(params.List.Files[1].ID); id != "upload.go" {
+						if id := conv.Value(params.List.Files[1].ID); id != "upload.go" {
 							t.Errorf("expect %v, got %v", "upload.go", id)
 						}
-						if name := swag.StringValue(params.List.Title); name != "list" {
+						if name := conv.Value(params.List.Title); name != "list" {
 							t.Errorf("expect %v, got %v", "list", name)
 						}
 
 						return &list.CreateFileListCreated{
 							Payload: &models.SuccessResponse{
-								ID:      swag.String("abc"),
-								Success: swag.Bool(true),
+								ID:      new("abc"),
+								Success: new(true),
 							},
 						}, nil
 					})
@@ -290,7 +290,7 @@ func TestUpload(t *testing.T) {
 						return &file.PutFileCreated{
 							Payload: &models.SuccessResponse{
 								ID:      &params.Name,
-								Success: swag.Bool(true),
+								Success: new(true),
 							},
 						}, nil
 					}).Times(2)
@@ -303,13 +303,13 @@ func TestUpload(t *testing.T) {
 					) (*list.CreateFileListCreated, error) {
 						testutil.ExpectAuthInfoWritesAPIKey(t, authInfo, apiKey)
 
-						if name := swag.StringValue(params.List.Title); !strings.HasPrefix(name, "album-") {
+						if name := conv.Value(params.List.Title); !strings.HasPrefix(name, "album-") {
 							t.Errorf("expect having prefix album-, got %v", name)
 						}
 						return &list.CreateFileListCreated{
 							Payload: &models.SuccessResponse{
-								ID:      swag.String("abc"),
-								Success: swag.Bool(true),
+								ID:      new("abc"),
+								Success: new(true),
 							},
 						}, nil
 					})
@@ -354,7 +354,7 @@ func TestUpload(t *testing.T) {
 						return &file.PutFileCreated{
 							Payload: &models.SuccessResponse{
 								ID:      &params.Name,
-								Success: swag.Bool(true),
+								Success: new(true),
 							},
 						}, nil
 					})
@@ -404,7 +404,7 @@ func TestUpload(t *testing.T) {
 						return &file.PutFileCreated{
 							Payload: &models.SuccessResponse{
 								ID:      &params.Name,
-								Success: swag.Bool(true),
+								Success: new(true),
 							},
 						}, nil
 					})

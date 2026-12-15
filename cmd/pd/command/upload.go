@@ -1,6 +1,6 @@
 // upload.go
 //
-// Copyright (c) 2018-2025 Junpei Kawamoto
+// Copyright (c) 2018-2026 Junpei Kawamoto
 //
 // This software is released under the MIT License.
 //
@@ -23,7 +23,7 @@ import (
 	"filippo.io/age"
 	"filippo.io/age/agessh"
 	"github.com/cheggaaa/pb/v3"
-	"github.com/go-openapi/swag"
+	"github.com/go-openapi/swag/conv"
 	"github.com/urfave/cli/v2"
 
 	"github.com/jkawamoto/go-pixeldrain"
@@ -89,7 +89,7 @@ func upload(ctx *cli.Context, path, name string, recipients []age.Recipient) (_ 
 		return "", pixeldrain.NewError(err)
 	}
 
-	return swag.StringValue(res.Payload.ID), nil
+	return conv.Value(res.Payload.ID), nil
 }
 
 func CmdUpload(c *cli.Context) error {
@@ -137,13 +137,14 @@ func CmdUpload(c *cli.Context) error {
 	files := make([]*models.ListItem, len(ids))
 	for i, id := range ids {
 		files[i] = &models.ListItem{
-			ID: swag.String(id),
+			ID: new(id),
 		}
 	}
-	res, err := pixeldrain.Default.List.CreateFileList(
-		list.NewCreateFileListParamsWithContext(c.Context).WithList(&models.CreateFileListRequest{
+	res, err := pixeldrain.Default.List.CreateFileListContext(
+		c.Context,
+		list.NewCreateFileListParams().WithList(&models.CreateFileListRequest{
 			Files: files,
-			Title: swag.String(album),
+			Title: new(album),
 		}),
 		auth.Extract(c.Context),
 	)
@@ -151,7 +152,7 @@ func CmdUpload(c *cli.Context) error {
 		return cli.Exit(fmt.Errorf("failed to create an album: %w", pixeldrain.NewError(err)), status.APIError)
 	}
 
-	_, _ = fmt.Fprintln(c.App.Writer, pixeldrain.ListURL(swag.StringValue(res.Payload.ID)))
+	_, _ = fmt.Fprintln(c.App.Writer, pixeldrain.ListURL(conv.Value(res.Payload.ID)))
 	return nil
 }
 

@@ -1,6 +1,6 @@
 // example_test.go
 //
-// Copyright (c) 2018-2025 Junpei Kawamoto
+// Copyright (c) 2018-2026 Junpei Kawamoto
 //
 // This software is released under the MIT License.
 //
@@ -16,7 +16,7 @@ import (
 	"path/filepath"
 
 	"github.com/go-openapi/runtime/client"
-	"github.com/go-openapi/swag"
+	"github.com/go-openapi/swag/conv"
 
 	"github.com/jkawamoto/go-pixeldrain"
 	"github.com/jkawamoto/go-pixeldrain/client/file"
@@ -45,10 +45,10 @@ func Example_upload() {
 	}
 
 	// File ID is used to download the file by this client.
-	fmt.Println("File ID:", swag.StringValue(res.Payload.ID))
+	fmt.Println("File ID:", conv.Value(res.Payload.ID))
 
 	// Download URL is for browsers, wget, curl, etc.
-	fmt.Println("Download URL:", pixeldrain.DownloadURL(swag.StringValue(res.Payload.ID)))
+	fmt.Println("Download URL:", pixeldrain.DownloadURL(conv.Value(res.Payload.ID)))
 }
 
 func Example_download() {
@@ -57,8 +57,9 @@ func Example_download() {
 	apiKey := "YOUR API KEY IF NECESSARY"
 
 	//  Get the file information.
-	info, err := pixeldrain.Default.File.GetFileInfo(
-		file.NewGetFileInfoParamsWithContext(ctx).WithID(id),
+	info, err := pixeldrain.Default.File.GetFileInfoContext(
+		ctx,
+		file.NewGetFileInfoParams().WithID(id),
 		client.BasicAuth("", apiKey),
 	)
 	if err != nil {
@@ -77,8 +78,9 @@ func Example_download() {
 	}()
 
 	// If a directory path is given, the downloaded file will be stored in the directory.
-	_, _, err = pixeldrain.Default.File.DownloadFile(
-		file.NewDownloadFileParamsWithContext(ctx).WithID(id),
+	_, _, err = pixeldrain.Default.File.DownloadFileContext(
+		ctx,
+		file.NewDownloadFileParams().WithID(id),
 		client.BasicAuth("", apiKey),
 		f,
 	)
