@@ -41,6 +41,7 @@ menu:
       params:
         icon: github
 params:
+  release: "Latest Release"
   navbar:
     displayTitle: true
     displayLogo: true

@@ -32,6 +32,8 @@ jobs:
           hugo-version: "latest"
           extended: true
       - name: Build documentation site
+        env:
+          HUGO_PARAMS_RELEASE: ${{ github.ref_type == 'tag' && format('Latest Release {0}', github.ref_name) || 'Latest Release' }}
         run: |
           cd docs
           hugo --minify
