@@ -196,7 +196,7 @@ Pre-compiled binaries for macOS, Linux, and Windows are available on [GitHub Rel
 
 `go-pixeldrain` also provides a Go client library for the [Pixeldrain REST API](https://pixeldrain.com/api).
 
-See the package documentation on [pkg.go.dev](https://pkg.go.dev/github.com/jkawamoto/go-pixeldrain) for API reference and usage examples.
+The generated client includes filesystem and user API methods; these do not add commands to the CLI or MCP server. See the [Go SDK guide](https://jkawamoto.github.io/go-pixeldrain/docs/sdk/) for authentication and current limitations, and [pkg.go.dev](https://pkg.go.dev/github.com/jkawamoto/go-pixeldrain) for the API reference and examples.
 
 ## License
 
