@@ -55,22 +55,22 @@ type ClientOption func(*runtime.ClientOperation)
 // ClientService is the interface for Client methods.
 type ClientService interface {
 
-	// ListFileLists returns file lists.
+	// ListFileLists returns file lists dot.
 	ListFileLists(params *ListFileListsParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListFileListsOK, error)
 
-	// ListFileListsContext returns file lists.
+	// ListFileListsContext returns file lists dot.
 	ListFileListsContext(ctx context.Context, params *ListFileListsParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListFileListsOK, error)
 
-	// ListFiles returns a list of uploaded files.
+	// ListFiles returns a list of uploaded files dot.
 	ListFiles(params *ListFilesParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListFilesOK, error)
 
-	// ListFilesContext returns a list of uploaded files.
+	// ListFilesContext returns a list of uploaded files dot.
 	ListFilesContext(ctx context.Context, params *ListFilesParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListFilesOK, error)
 
 	SetTransport(transport runtime.ContextualTransport)
 }
 
-// ListFileLists returns file lists.
+// ListFileLists returns file lists dot.
 //
 // Returns file lists..
 //
@@ -80,7 +80,7 @@ type ClientService interface {
 // If you need to pass a specific context, use [Client.ListFileListsContext] instead.
 func (a *Client) ListFileLists(params *ListFileListsParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListFileListsOK, error) {
 	var ctx context.Context
-	if params.inner.ctx != nil {
+	if params != nil && params.inner.ctx != nil {
 		ctx = params.inner.ctx
 	} else {
 		ctx = context.Background()
@@ -89,7 +89,7 @@ func (a *Client) ListFileLists(params *ListFileListsParams, authInfo runtime.Cli
 	return a.ListFileListsContext(ctx, params, authInfo, opts...)
 }
 
-// ListFileListsContext returns file lists.
+// ListFileListsContext returns file lists dot.
 //
 // Returns file lists..
 //
@@ -136,7 +136,7 @@ func (a *Client) ListFileListsContext(ctx context.Context, params *ListFileLists
 	return nil, runtime.NewAPIError("unexpected success response: content available as default response in error", unexpectedSuccess, unexpectedSuccess.Code())
 }
 
-// ListFiles returns a list of uploaded files.
+// ListFiles returns a list of uploaded files dot.
 //
 // Returns a list of uploaded files...
 //
@@ -146,7 +146,7 @@ func (a *Client) ListFileListsContext(ctx context.Context, params *ListFileLists
 // If you need to pass a specific context, use [Client.ListFilesContext] instead.
 func (a *Client) ListFiles(params *ListFilesParams, authInfo runtime.ClientAuthInfoWriter, opts ...ClientOption) (*ListFilesOK, error) {
 	var ctx context.Context
-	if params.inner.ctx != nil {
+	if params != nil && params.inner.ctx != nil {
 		ctx = params.inner.ctx
 	} else {
 		ctx = context.Background()
@@ -155,7 +155,7 @@ func (a *Client) ListFiles(params *ListFilesParams, authInfo runtime.ClientAuthI
 	return a.ListFilesContext(ctx, params, authInfo, opts...)
 }
 
-// ListFilesContext returns a list of uploaded files.
+// ListFilesContext returns a list of uploaded files dot.
 //
 // Returns a list of uploaded files...
 //

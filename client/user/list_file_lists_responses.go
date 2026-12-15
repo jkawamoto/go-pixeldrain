@@ -15,6 +15,8 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/typeutils"
+	"github.com/go-openapi/validate"
+
 	"github.com/jkawamoto/go-pixeldrain/models"
 )
 
@@ -56,32 +58,32 @@ type ListFileListsOK struct {
 	Payload *ListFileListsOKBody
 }
 
-// IsSuccess returns true when this list file lists o k response has a 2xx status code
+// IsSuccess returns true when this list file lists OK response has a 2xx status code
 func (o *ListFileListsOK) IsSuccess() bool {
 	return true
 }
 
-// IsRedirect returns true when this list file lists o k response has a 3xx status code
+// IsRedirect returns true when this list file lists OK response has a 3xx status code
 func (o *ListFileListsOK) IsRedirect() bool {
 	return false
 }
 
-// IsClientError returns true when this list file lists o k response has a 4xx status code
+// IsClientError returns true when this list file lists OK response has a 4xx status code
 func (o *ListFileListsOK) IsClientError() bool {
 	return false
 }
 
-// IsServerError returns true when this list file lists o k response has a 5xx status code
+// IsServerError returns true when this list file lists OK response has a 5xx status code
 func (o *ListFileListsOK) IsServerError() bool {
 	return false
 }
 
-// IsCode returns true when this list file lists o k response a status code equal to that given
+// IsCode returns true when this list file lists OK response a status code equal to that given
 func (o *ListFileListsOK) IsCode(code int) bool {
 	return code == 200
 }
 
-// Code gets the status code for the list file lists o k response
+// Code gets the status code for the list file lists OK response
 func (o *ListFileListsOK) Code() int {
 	return 200
 }
@@ -184,7 +186,7 @@ func (o *ListFileListsDefault) readResponse(response runtime.ClientResponse, con
 	return nil
 }
 
-// ListFileListsOKBody list file lists o k body
+// ListFileListsOKBody list file lists OK body
 //
 // swagger:model ListFileListsOKBody
 type ListFileListsOKBody struct {
@@ -193,7 +195,7 @@ type ListFileListsOKBody struct {
 	Lists []*models.ListInfo `json:"lists"`
 }
 
-// Validate validates this list file lists o k body
+// Validate validates this list file lists OK body
 func (o *ListFileListsOKBody) Validate(formats strfmt.Registry) error {
 	var res []error
 
@@ -213,8 +215,8 @@ func (o *ListFileListsOKBody) validateLists(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(o.Lists); i++ {
-		if typeutils.IsZero(o.Lists[i]) { // not required
-			continue
+		if o.Lists[i] == nil {
+			return validate.Required("listFileListsOK"+"."+"lists"+"."+strconv.Itoa(i), "body", o.Lists[i])
 		}
 
 		if o.Lists[i] != nil {
@@ -237,7 +239,7 @@ func (o *ListFileListsOKBody) validateLists(formats strfmt.Registry) error {
 	return nil
 }
 
-// ContextValidate validate this list file lists o k body based on the context it is used
+// ContextValidate validate this list file lists OK body based on the context it is used
 func (o *ListFileListsOKBody) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
@@ -258,7 +260,7 @@ func (o *ListFileListsOKBody) contextValidateLists(ctx context.Context, formats 
 		if o.Lists[i] != nil {
 
 			if typeutils.IsZero(o.Lists[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := o.Lists[i].ContextValidate(ctx, formats); err != nil {

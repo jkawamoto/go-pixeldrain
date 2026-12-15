@@ -1,6 +1,6 @@
 // auth_test.go
 //
-// Copyright (c) 2018-2025 Junpei Kawamoto
+// Copyright (c) 2018-2026 Junpei Kawamoto
 //
 // This software is released under the MIT License.
 //
@@ -9,7 +9,6 @@
 package testutil
 
 import (
-	"encoding/base64"
 	"strings"
 	"testing"
 
@@ -23,11 +22,7 @@ func ExpectAuthInfoWritesAPIKey(t *testing.T, authInfo runtime.ClientAuthInfoWri
 	if err := authInfo.AuthenticateRequest(req, nil); err != nil {
 		t.Fatal(err)
 	}
-	s, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(req.Headers.Get(runtime.HeaderAuthorization), "Basic "))
-	if err != nil {
-		t.Fatal(err)
-	}
-	if !strings.Contains(string(s), apiKey) {
+	if s := strings.TrimPrefix(req.Headers.Get(runtime.HeaderAuthorization), "Bearer "); apiKey != s {
 		t.Errorf("expect api key, got %v", string(s))
 	}
 }

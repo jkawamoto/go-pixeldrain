@@ -76,7 +76,7 @@ func (m *ListInfo) validateID(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this list info based on context it is used
-func (m *ListInfo) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *ListInfo) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

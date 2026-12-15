@@ -2,6 +2,9 @@ swagger: "2.0"
 info:
   title: Pixeldrain API
   version: "2025-02-09"
+  description: >
+    API keys have permissions. If a key lacks a permission required by an endpoint,
+    the API returns HTTP 403 with the error value key_permission_denied.
 host: pixeldrain.com
 basePath: /api
 schemes:
@@ -20,8 +23,15 @@ produces:
 securityDefinitions:
   basicAuth:
     type: basic
+    description: Use the API key as the password; the username can be empty.
+  bearerAuth:
+    type: apiKey
+    in: header
+    name: Authorization
+    description: "Enter the value as: Bearer <api_key>"
 security:
   - basicAuth: [ ]
+  - bearerAuth: [ ]
 paths:
   /file:
     post:
@@ -517,6 +527,11 @@ definitions:
         description: ID of the created object
         example: yay137
   StandardError:
+    description: >
+      Error response. The value is a stable machine-readable code; the message may change.
+      A key missing a required permission returns HTTP 403 with value key_permission_denied.
+      For multiple_errors, errors contains the individual errors and the HTTP status is
+      400, or 500 if any individual error is a server error.
     required:
       - success
       - value
@@ -535,3 +550,12 @@ definitions:
         type: string
         example: >-
           Something went wrong while writing the file to disk, the server may be out of storage space.
+      extra:
+        type: object
+        description: Additional error-specific information, such as the offending field.
+        additionalProperties: true
+      errors:
+        type: array
+        description: Individual errors when value is multiple_errors.
+        items:
+          $ref: "#/definitions/StandardError"

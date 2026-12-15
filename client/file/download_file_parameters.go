@@ -153,7 +153,7 @@ func (o *DownloadFileParams) WithRange(rangeVar *string) *DownloadFileParams {
 	return o
 }
 
-// SetRange adds the range to the download file params.
+// SetRange adds the rangeVar to the download file params.
 func (o *DownloadFileParams) SetRange(rangeVar *string) {
 	o.Range = rangeVar
 }
